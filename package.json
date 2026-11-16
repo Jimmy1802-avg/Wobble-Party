@@ -1,0 +1,9 @@
+{
+  "name": "wobble-party",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wobble Party — online party game server (serves the game and runs online rooms)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
