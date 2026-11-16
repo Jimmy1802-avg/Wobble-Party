@@ -302,6 +302,33 @@
   .onBtn{pointer-events:auto;cursor:pointer;flex:1;border:0;border-radius:12px;padding:9px 6px;font-size:14px;white-space:nowrap;color:#fff;transition:transform .12s}
   .onBtn:hover{transform:translateY(-2px) scale(1.04)} .onBtn.qm{background:linear-gradient(180deg,#ffb347,#ff7a1a);box-shadow:0 4px 0 #b3520c} .onBtn.fr{background:linear-gradient(180deg,#5fd8ff,#2ba8e0);box-shadow:0 4px 0 #1b6f99}
   #netOv{z-index:26;background:rgba(20,12,50,.6)}
+  #nameOv{z-index:30;background:rgba(20,12,50,.75)} #profOv,#roadOv{z-index:27;background:rgba(20,12,50,.6)}
+  .npBox{width:min(520px,94vw);text-align:center;padding:24px;pointer-events:auto} .npTitle{font-size:34px} .npSub{font-weight:800;opacity:.85;margin:6px 0 14px}
+  .npRow{display:flex;align-items:center;justify-content:center;gap:8px} .npRow input{pointer-events:auto;font:inherit;font-family:"Lilita One";font-size:30px;border:0;border-radius:14px;padding:8px 14px;width:280px;text-align:center;color:#2b2140}
+  .npTag{font-weight:900;opacity:.7;font-size:18px} .npDice{pointer-events:auto;cursor:pointer;border:0;border-radius:12px;font-size:28px;padding:4px 10px;background:rgba(255,255,255,.2)} .npDice:hover{transform:rotate(20deg) scale(1.1)}
+  .npErr{min-height:20px;margin-top:8px;color:#ffb3c0;font-weight:900}
+  .nameCard{pointer-events:auto;cursor:pointer;transition:transform .15s} .nameCard:hover{transform:scale(1.04)} .lvShield,#lvlPill{pointer-events:auto;cursor:pointer} .lvShield:hover{transform:scale(1.06)}
+  .pfBox{width:min(640px,94vw);max-height:92vh;overflow:auto;padding:22px 26px;pointer-events:auto}
+  .pfTop{display:flex;gap:16px;align-items:center} .pfTop img{width:120px;height:120px;background:rgba(255,255,255,.1);border-radius:20px}
+  .pfWho{flex:1} .pfNameRow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap} .pfNameRow b{font-size:34px} .pfNameRow span{opacity:.6;font-weight:900}
+  .pfTitle{font-weight:900;color:#ffd23f;margin:2px 0 8px} .pfLvRow{display:flex;align-items:center;gap:10px} .pfLvRow b{font-size:22px} .pfLvRow small{font-weight:900;opacity:.8}
+  .gbar.big{width:auto;flex:1;height:14px}
+  .pfStats{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap} .pfStats div{flex:1;min-width:90px;background:rgba(255,255,255,.1);border-radius:14px;padding:8px;text-align:center} .pfStats b{display:block;font-size:20px} .pfStats small{opacity:.75;font-weight:800}
+  .pfH{font-size:22px;margin-bottom:8px} .pfH small{font-family:Nunito,sans-serif;font-size:13px;opacity:.7}
+  .pfTitles{display:flex;flex-wrap:wrap;gap:8px} .tChip{pointer-events:auto;cursor:pointer;border:0;border-radius:12px;padding:8px 12px;font:inherit;font-weight:900;background:rgba(255,255,255,.16);color:#fff;display:flex;flex-direction:column;align-items:center}
+  .tChip.on{background:linear-gradient(180deg,#ffe066,#ffb703);color:#3a2600;box-shadow:0 4px 0 #c48f00} .tChip.lk{opacity:.5;cursor:default} .tChip small{font-size:10px;opacity:.8}
+  .rdBox{width:min(980px,96vw);padding:20px 22px;pointer-events:auto;text-align:center}
+  .rdHead{display:flex;align-items:center;gap:12px;margin-bottom:8px} .rdHead b{font-size:26px;color:#ffd23f} .rdHead small{font-weight:900;opacity:.85;white-space:nowrap}
+  .rdTitle{font-size:36px} .rdSub{font-weight:800;opacity:.85;margin:4px 0 12px}
+  .rdTrack{display:flex;gap:10px;overflow-x:auto;padding:10px 4px 14px;scroll-behavior:smooth}
+  .rdCard{position:relative;flex:0 0 108px;min-height:150px;border-radius:16px;background:rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;border:3px solid transparent}
+  .rdCard.big{background:linear-gradient(180deg,rgba(255,210,63,.28),rgba(255,122,61,.2))} .rdCard.next{border-color:#ffd23f;box-shadow:0 0 18px rgba(255,210,63,.6);transform:translateY(-4px)}
+  .rdCard.got{opacity:.6} .rdCard.lk{filter:saturate(.7)}
+  .rdL{position:absolute;top:6px;left:8px;font-size:20px;opacity:.9} .rdSw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.25)} .rdT{font-size:30px}
+  .rdCard b{font-size:13px;line-height:1.1} .rdCard small{font-size:11px;opacity:.7;font-weight:800} .rdC{font-weight:900;display:flex;align-items:center;gap:4px} .rdC .coin{width:16px;height:16px}
+  .rdOk{position:absolute;top:6px;right:8px;color:#7ee04a;font-weight:900}
+  .lvUp{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,rgba(255,210,63,.35),rgba(255,122,61,.35));font-weight:900}
+  .lvUp b{font-size:22px;color:#ffd23f} .lvItem{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);border-radius:10px;padding:3px 8px} .lvItem i{width:14px;height:14px;border-radius:50%;border:2px solid #fff}
   .netBox{width:min(620px,94vw);max-height:92vh;overflow:auto;text-align:center;padding:22px 26px;pointer-events:auto}
   .nTitle{font-size:38px;margin-bottom:6px} .nBig{font-size:46px;color:#ffd23f} .nSub{font-weight:900;opacity:.85;margin:4px 0 10px} .nTxt{font-weight:800;font-size:16px;line-height:1.4}
   .nShow{display:inline-block;background:linear-gradient(90deg,#ff5f8f,#b983ff);border-radius:12px;padding:6px 14px;font-weight:900;margin-bottom:10px}
@@ -411,8 +438,8 @@
     <div class="lobStars"></div>
     <!-- top-left: level + name card -->
     <div class="lobTL">
-      <div class="lvShield lil"><span class="crown">👑</span><b id="lobLv">1</b><small id="lobXp">0/400</small></div>
-      <div class="nameCard"><img id="lobFace" alt=""><div><b class="lil" id="lobName">Bob</b><small id="lobTag">Buck teeth</small></div></div>
+      <div class="lvShield lil" id="lobShield"><span class="crown">👑</span><b id="lobLv">1</b><small id="lobXp">0/400</small></div>
+      <div class="nameCard" id="lobCard"><img id="lobFace" alt=""><div><b class="lil" id="lobName">Bob</b><small id="lobTag">Buck teeth</small></div></div>
     </div>
     <!-- top-centre nav -->
     <nav class="lobNav">
@@ -475,6 +502,25 @@
 </div>
 <div id="toast" class="lil"></div>
 <div id="fps" class="lil"></div>
+<div id="nameOv" class="ov"><div class="box panel npBox">
+  <div class="lil npTitle" id="npTitle">WELCOME!</div><p class="npSub" id="npSub"></p>
+  <div class="npRow"><input id="npInput" maxlength="16" autocomplete="off" spellcheck="false"><span class="npTag" id="npTag">#0000</span><button class="npDice" id="npDice" title="Random name">🎲</button></div>
+  <div class="npErr" id="npErr"></div>
+  <div class="nRow"><button class="nBtn ghost lil" id="npCancel">CANCEL</button><button class="nBtn lil" id="npOk">LET'S PARTY!</button></div>
+</div></div>
+<div id="profOv" class="ov"><div class="box panel pfBox">
+  <div class="pfTop"><img id="pfFace" alt=""><div class="pfWho"><div class="pfNameRow"><b class="lil" id="pfName"></b><span id="pfTag"></span><button class="nLink" id="pfEdit">✏️ edit</button></div><div id="pfTitle" class="pfTitle"></div>
+    <div class="pfLvRow"><b id="pfLv" class="lil"></b><div class="gbar big"><i id="pfXp"></i></div><small id="pfXpTxt"></small></div></div></div>
+  <div class="pfStats" id="pfStats"></div>
+  <div class="pfH lil">TITLES <small>— earn more on the Level Road</small></div><div class="pfTitles" id="pfTitles"></div>
+  <div class="nRow"><button class="nBtn blue lil" id="pfRoad">⭐ LEVEL ROAD</button><button class="nBtn ghost lil" id="pfClose">CLOSE</button></div>
+</div></div>
+<div id="roadOv" class="ov"><div class="box panel rdBox">
+  <div class="rdHead"><b class="lil" id="rdLv">LEVEL 1</b><div class="gbar big"><i id="rdXp"></i></div><small id="rdXpTxt"></small></div>
+  <div class="lil rdTitle">⭐ LEVEL ROAD</div><p class="rdSub">Play rounds to earn XP. Every level gives coins — milestones give exclusive colors and titles.</p>
+  <div class="rdTrack" id="rdTrack"></div>
+  <div class="nRow"><button class="nBtn lil" id="rdClose">AWESOME</button></div>
+</div></div>
 <div id="netOv" class="ov"><div class="box panel netBox" id="netBox"></div></div>
 <div id="settings" class="ov"><div class="box panel setBox">
   <div class="setHead"><div class="lil ol" style="font-size:42px">SETTINGS</div><button class="back lil" id="setClose">✕ CLOSE</button></div>
@@ -3505,6 +3551,13 @@ const SHOP = {
     { id: 'c_lava', name: 'Lava', price: 450, color: 0xff5a1f, belly: 0xffb000, glow: 0xff3000, gi: 0.25, pulse: 0.1, rar: 'EPIC' },
     { id: 'c_gold', name: 'Gold', price: 800, color: 0xffc23d, belly: 0xffe08a, metal: 0.85, rar: 'LEGENDARY' },
     { id: 'c_galaxy', name: 'Galaxy', price: 1000, color: 0x5b2bd6, belly: 0xff8fd0, glow: 0x7a3cff, gi: 0.3, pulse: 0.12, rar: 'LEGENDARY' },
+    // level-road exclusives: can't be bought, only earned by levelling up
+    { id: 'c_peach', name: 'Peachy', price: 0, lvl: 8, color: 0xffa07a, belly: 0xffe3d1, rar: 'LEVEL' },
+    { id: 'c_boba', name: 'Bubble Tea', price: 0, lvl: 12, color: 0xd2a679, belly: 0x4a2c1a, rar: 'LEVEL' },
+    { id: 'c_toxic', name: 'Toxic', price: 0, lvl: 18, color: 0x9dff3a, belly: 0x2f6b00, glow: 0x7aff00, gi: 0.25, pulse: 0.12, rar: 'LEVEL' },
+    { id: 'c_ice', name: 'Ice Queen', price: 0, lvl: 25, color: 0xc4f1ff, belly: 0xffffff, glow: 0x9fe8ff, gi: 0.15, rar: 'LEVEL' },
+    { id: 'c_sunset', name: 'Sunset', price: 0, lvl: 35, color: 0xff6b8b, belly: 0xffd23f, glow: 0xff5f3a, gi: 0.18, pulse: 0.08, rar: 'LEVEL' },
+    { id: 'c_diamond', name: 'Diamond', price: 0, lvl: 45, color: 0xe8f6ff, belly: 0xb8e8ff, metal: 0.9, rar: 'LEVEL' },
   ],
   hat: [
     { id: 'h_none', name: 'No hat', price: 0, rar: 'BASIC' },
@@ -3541,7 +3594,33 @@ function reqState(it) {
   const have = k === 'level' ? playerLevel() : k === 'crowns' ? profile.wins : profile[k] || 0;
   return { k, need, have: Math.min(have, need), done: have >= need, txt: REQ_ICON[k] + ' ' + REQ_TXT[k](need) };
 }
-const playerLevel = () => Math.min(100, Math.floor(profile.xp / 400) + 1);
+// ---- levels: each level needs a bit more XP than the last (300 → 2,750 XP at level 50)
+const MAX_LV = 100, xpNeed = L => 250 + 50 * L;
+function levelInfo(xp) { let L = 1, rest = xp; while (L < MAX_LV && rest >= xpNeed(L)) { rest -= xpNeed(L); L++; } return { L, rest, need: xpNeed(L) }; }
+const playerLevel = () => levelInfo(profile.xp).L;
+// level road rewards: small coin drips, bigger milestones, exclusive colors and titles
+const LV_TITLES = { 1: 'Rookie', 5: 'Wobbler', 10: 'Bean Brawler', 15: 'Party Animal', 20: 'Show Stopper', 25: 'Jelly Juggler', 30: 'Hammer Dodger', 40: 'Wobble Legend', 50: 'Party Royalty' };
+const LV_BIG = { 10: 150, 20: 250, 30: 300, 40: 400, 50: 500 };
+function levelReward(L) {
+  if (L < 2) return null;
+  const r = { coins: LV_BIG[L] || (L < 10 ? 20 : L < 20 ? 30 : L < 30 ? 40 : 50) };
+  if (LV_TITLES[L]) r.title = LV_TITLES[L];
+  const it = SHOP.paint.find(o => o.lvl === L); if (it) r.item = it.id;
+  return r;
+}
+// hand out everything earned since the last claim; returns what was given
+function grantLevels() {
+  const got = [];
+  while (profile.lvClaimed < playerLevel()) {
+    const L = ++profile.lvClaimed, r = levelReward(L); if (!r) continue;
+    profile.coins += r.coins;
+    if (r.item && !profile.owned.includes(r.item)) profile.owned.push(r.item);
+    if (r.title && !profile.titles.includes(r.title)) profile.titles.push(r.title);
+    got.push({ L, ...r });
+  }
+  if (got.length) saveProfile();
+  return got;
+}
 // one costume is 30% off each day (same for everyone, changes at midnight UTC)
 const DAY = () => Math.floor(Date.now() / 86400000);
 function dailyDeal() {
@@ -3552,7 +3631,7 @@ function dailyDeal() {
 }
 const itemPrice = it => (it.id.startsWith('cs_') && dailyDeal() === it ? Math.round(it.price * 0.7 / 10) * 10 : it.price);
 function dealLeft() { const ms = (DAY() + 1) * 86400000 - Date.now(); const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60; return h + 'h ' + m + 'm'; }
-const RAR_COL = { BASIC: '#9aa7bd', COMMON: '#4ecdc4', RARE: '#5e9cff', EPIC: '#b983ff', LEGENDARY: '#ffb703' };
+const RAR_COL = { BASIC: '#9aa7bd', COMMON: '#4ecdc4', RARE: '#5e9cff', EPIC: '#b983ff', LEGENDARY: '#ffb703', LEVEL: '#ff7a3d' };
 SHOP.char = CHARS.map((c, i) => ({ id: 'ch_' + c.id, name: c.name, price: c.price, rar: c.rar, ci: i }));
 const itemById = id => SHOP.char.find(o => o.id === id) || SHOP.paint.find(o => o.id === id) || SHOP.hat.find(o => o.id === id) || SHOP.cos.find(o => o.id === id);
 const charOwned = i => profile.owned.includes('ch_' + CHARS[i].id);
@@ -3575,6 +3654,13 @@ function loadProfile() {
   pf.equip = pf.equip || { paint: 'c_default', hat: 'h_none' };
   pf.equip.cos = pf.equip.cos || {}; // costume per character
   pf.name = pf.name || 'Player' + (1000 + ((Math.random() * 9000) | 0));
+  pf.tag = pf.tag || String(1000 + ((Math.random() * 9000) | 0)); // #1234 so two players with the same name can be told apart
+  if (!pf.titles) { // first time on the new level road: unlock what's already earned, no back-pay of coins
+    let L = 1, rest = pf.xp || 0; while (L < 100 && rest >= 250 + 50 * L) { rest -= 250 + 50 * L; L++; }
+    pf.lvClaimed = L; pf.titles = Object.keys({ 1: 1, 5: 1, 10: 1, 15: 1, 20: 1, 25: 1, 30: 1, 40: 1, 50: 1 }).filter(k => +k <= L).map(k => ({ 1: 'Rookie', 5: 'Wobbler', 10: 'Bean Brawler', 15: 'Party Animal', 20: 'Show Stopper', 25: 'Jelly Juggler', 30: 'Hammer Dodger', 40: 'Wobble Legend', 50: 'Party Royalty' })[k]);
+    for (const [id, lv] of [['c_peach', 8], ['c_boba', 12], ['c_toxic', 18], ['c_ice', 25], ['c_sunset', 35], ['c_diamond', 45]]) if (lv <= L && !pf.owned.includes(id)) pf.owned.push(id);
+  }
+  pf.title = pf.title || 'Rookie';
   for (const k of ['rounds', 'quals', 'kos']) pf[k] = pf[k] || 0;
   if (!pf.owned.includes('ch_bob')) pf.owned.push('ch_bob'); // Bob is free
   const ci = CHARS.findIndex(c => c.id === pf.charId);
@@ -3585,10 +3671,11 @@ function saveProfile() { try { localStorage.setItem('ca_profile', JSON.stringify
 const profile = loadProfile();
 const currentLook = (ch = CHARS[charIdx]) => ({ paint: itemById(profile.equip.paint), hat: itemById(profile.equip.hat), cos: itemById(profile.equip.cos[ch.id]) || null });
 function renderProfile() {
-  const lvl = playerLevel();
-  $('lvlTxt').textContent = 'LV ' + lvl; $('xpFill').style.width = (profile.xp % 400) / 4 + '%';
+  const li = levelInfo(profile.xp), lvl = li.L;
+  $('lvlTxt').textContent = 'LV ' + lvl; $('xpFill').style.width = (lvl >= MAX_LV ? 100 : li.rest / li.need * 100) + '%';
   $('coinTxt').textContent = profile.coins;
-  if ($('lobLv')) { $('lobLv').textContent = lvl; $('lobXp').textContent = (profile.xp % 400) + '/400'; }
+  if ($('lobLv')) { $('lobLv').textContent = lvl; $('lobXp').textContent = li.rest + '/' + li.need; }
+  if ($('lobName')) { $('lobName').textContent = profile.name; $('lobTag').textContent = '⭐ ' + profile.title; }
   $('prof').textContent = profile.wins + (profile.wins === 1 ? ' crown' : ' crowns') + ' won · ' + profile.owned.length + ' items owned';
 }
 // ---------------------------------------------------------------- character pictures (one small offscreen renderer)
@@ -3737,7 +3824,7 @@ function renderLobby() {
   $('lobChName').textContent = ch.name.toUpperCase();
   $('lobPrice').textContent = ch.price;
   const me = CHARS[charIdx];
-  $('lobFace').src = portrait(me, currentLook(), 160); $('lobName').textContent = me.name; $('lobTag').textContent = me.tag;
+  $('lobFace').src = portrait(me, currentLook(), 160); $('lobName').textContent = profile.name; $('lobTag').textContent = '⭐ ' + profile.title;
   const g = lastPlay, art = GAME_ART[g] || GAME_ART.show;
   $('gcArt').textContent = art[0]; $('gcArt').style.background = art[1];
   $('gcName').textContent = g === 'show' ? 'The Ultimate Show' : MAP_INFO[g].name;
@@ -3794,10 +3881,11 @@ function lookWith(it) {
 const equippedId = tab => tab === 'char' ? 'ch_' + CHARS[charIdx].id : tab === 'cos' ? profile.equip.cos[CHARS[charIdx].id] : profile.equip[tab];
 const isOn = it => it.cid ? profile.equip.cos[it.cid] === it.id : it.id === equippedId(shopTab);
 const itemChar = it => (it && it.ci !== undefined ? CHARS[it.ci] : CHARS[charIdx]);
-const owns = id => profile.owned.includes(id) || (itemById(id) && itemById(id).price === 0);
+const owns = id => profile.owned.includes(id) || (itemById(id) && itemById(id).price === 0 && !itemById(id).lvl);
 const TAB_WORD = { char: 'characters', paint: 'colors', hat: 'hats', cos: 'costumes' };
 // why can't I buy this yet? (character not owned, or a challenge to finish first)
 function blocker(it) {
+  if (it.lvl) { const L = playerLevel(); return { kind: 'req', txt: '⭐ Level ' + it.lvl + ' reward', r: { k: 'level', need: it.lvl, have: Math.min(L, it.lvl) } }; }
   if (it.cid && !charOwned(it.ci)) return { kind: 'char', txt: '🔒 Unlock ' + CHARS[it.ci].name + ' first' };
   const r = reqState(it); if (r && !r.done) return { kind: 'req', txt: r.txt, r };
   return null;
@@ -3911,6 +3999,13 @@ function autoAdvance() {
   steps.forEach((n, k) => advTimers.push(setTimeout(() => { el.textContent = 'Round ' + (SHOW.round + 1) + ' in ' + n; sfx('beep'); }, 1800 + k * 1000)));
   advTimers.push(setTimeout(() => { if (!SHOW.on || NET.inMatch) return; SHOW.round++; startRound(); }, 1800 + steps.length * 1000));
 }
+function lvUpHtml(got) {
+  if (!got.length) return '';
+  const coins = got.reduce((a, g) => a + g.coins, 0), items = got.filter(g => g.item), titles = got.filter(g => g.title);
+  return '<div class="lvUp"><b class="lil">⭐ LEVEL ' + got[got.length - 1].L + '!</b><span>+' + coins + ' <i class="coin" style="width:15px;height:15px;vertical-align:-2px"></i></span>' +
+    items.map(g => '<span class="lvItem"><i style="background:#' + itemById(g.item).color.toString(16).padStart(6, '0') + '"></i>' + itemById(g.item).name + ' color</span>').join('') +
+    titles.map(g => '<span class="lvItem">🏷️ “' + g.title + '” title</span>').join('') + '</div>';
+}
 // "next goal" on the results screen keeps players chasing the next costume
 function goalHtml(newly) {
   let h = '';
@@ -3934,6 +4029,7 @@ function showResults() {
   const lvlBefore = playerLevel(), unlockedBefore = SHOP.cos.filter(c => reqState(c) && reqState(c).done).map(c => c.id);
   profile.xp += xp; profile.coins += coins; if (champion) profile.wins++;
   profile.rounds++; if (qualified) profile.quals++; profile.kos += p.kos || 0;
+  const lvGot = grantLevels();
   saveProfile(); renderProfile();
   const newly = SHOP.cos.filter(c => reqState(c) && reqState(c).done && !unlockedBefore.includes(c.id));
   let title, sub, next = false;
@@ -3950,7 +4046,7 @@ function showResults() {
   if (team) { const sc = S.teamScores, tot = Math.max(1, sc[0] + sc[1]); sub = TEAM_NAME[S.teamWin] + ' team wins · RED ' + Math.round(sc[0] / tot * 100) + '% vs BLUE ' + Math.round(sc[1] / tot * 100) + '%' + (SHOW.on || qualified ? '' : ''); if (SHOW.on && qualified) sub += ' · on to Round ' + (SHOW.round + 1) + '!'; }
   $('resSub').textContent = sub;
   $('resList').innerHTML = S.ranking.map(o => '<div class="rr' + (o.isPlayer ? ' me' : '') + (S.qualified.includes(o) ? ' q' : '') + '"><span class="pl">#' + o.place + '</span><span class="dot" style="background:#' + o.ch.color.toString(16).padStart(6, '0') + '"></span>' + o.name + (o.isPlayer ? '' : ' <i>' + o.ch.tag + '</i>') + '<span class="k">' + (S.qualified.includes(o) ? '✔ ' : '') + (team ? '<b style="color:#' + TEAM_COL[o.team].toString(16).padStart(6, '0') + '">' + TEAM_NAME[o.team] + '</b> · ' + (o.painted || 0) + ' tiles' : race ? (o.finished ? o.finishT.toFixed(1) + 's' : o.burned ? 'lava' : 'DNF') : o.out ? 'out' : 'survived') + '</span></div>').join('');
-  $('reward').innerHTML = '+' + xp + ' XP · +' + coins + ' <i class="coin" style="width:16px;height:16px;vertical-align:-2px"></i>' + (playerLevel() > lvlBefore ? ' · <b style="color:#ffd23f">LEVEL UP! ' + playerLevel() + '</b>' : '') + goalHtml(newly);
+  $('reward').innerHTML = '+' + xp + ' XP · +' + coins + ' <i class="coin" style="width:16px;height:16px;vertical-align:-2px"></i>' + lvUpHtml(lvGot) + goalHtml(newly);
   $('resBtns').style.display = next ? 'none' : 'flex';
   $('quitShow').style.display = next ? 'inline-block' : 'none';
   $('resCount').style.display = 'none';
@@ -4222,9 +4318,9 @@ function netUI(view, msg) {
   }
   $('netBox').innerHTML = h;
   const nm = $('netName');
-  if (nm) nm.addEventListener('change', () => { const v = nm.value.replace(/[<>&"'`\\]/g, '').trim().slice(0, 16); if (v) { profile.name = v; saveProfile(); netHello('prof'); } });
+  if (nm) { nm.addEventListener('keydown', e => e.stopPropagation()); nm.addEventListener('change', () => { const err = setName(nm.value); if (err) { toast(err); nm.value = profile.name; } }); }
   const code = $('netCode');
-  if (code) { code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); }); code.addEventListener('keydown', e => { if (e.key === 'Enter') netAct('join'); }); }
+  if (code) { code.addEventListener('keydown', e => e.stopPropagation()); code.addEventListener('input', () => { code.value = code.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); }); code.addEventListener('keydown', e => { if (e.key === 'Enter') netAct('join'); }); }
   for (const b of $('netBox').querySelectorAll('[data-a]')) b.addEventListener('click', () => netAct(b.dataset.a));
 }
 const escHtml = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -4241,8 +4337,8 @@ function netAct(a) {
     netBeginGame(lastPlay, false);
   }
 }
-function netQuick() { netConnect(() => { netHello('prof'); netSend({ t: 'quick' }); }); }
-function netFriends() { if (NET.room && NET.room.kind === 'private') return netUI('room'); netUI('friends'); }
+function netQuick() { if (!profile.named) return openNamePick(true); netConnect(() => { netHello('prof'); netSend({ t: 'quick' }); }); }
+function netFriends() { if (!profile.named) return openNamePick(true); if (NET.room && NET.room.kind === 'private') return netUI('room'); netUI('friends'); }
 function netBackToRoom() {
   clearAdvance(); NET.inMatch = false; NET.role = null; NET.client = false; SHOW.on = false;
   $('results').classList.remove('show'); $('hud').style.display = 'none'; $('menu').classList.add('show'); S.phase = 'menu';
@@ -4252,7 +4348,89 @@ function netBackToRoom() {
   if (NET.room && NET.room.host === NET.myId) netSend({ t: 'state', s: 'waiting' });
   netUI('room');
 }
-window.__ca = { NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
+// ---------------------------------------------------------------- username, profile & level road
+const NAME_A = ['Wobbly', 'Bouncy', 'Jelly', 'Sneaky', 'Turbo', 'Fluffy', 'Spicy', 'Sleepy', 'Mighty', 'Giggly', 'Zippy', 'Chunky', 'Silly', 'Crispy', 'Lucky', 'Rowdy'];
+const NAME_B = ['Bean', 'Taco', 'Noodle', 'Pickle', 'Waffle', 'Nugget', 'Muffin', 'Dumpling', 'Potato', 'Donut', 'Mango', 'Panda', 'Gecko', 'Biscuit', 'Samosa', 'Jalebi'];
+const randomName = () => NAME_A[(Math.random() * NAME_A.length) | 0] + NAME_B[(Math.random() * NAME_B.length) | 0] + (Math.random() < 0.5 ? (10 + ((Math.random() * 89) | 0)) : '');
+// words blocked anywhere in a name, and short ones blocked only as a whole word (so "grapes" and "peacock" are fine)
+const BAD = ['fuck', 'shit', 'bitch', 'cunt', 'pussy', 'nigg', 'slut', 'whore', 'porn', 'penis', 'vagina', 'bastard', 'asshole', 'chutiya', 'chutia', 'madarchod', 'bhenchod', 'behenchod', 'gandu', 'bhosdi', 'hitler', 'nazi', 'killyourself'];
+const BAD_WORD = ['rape', 'kys', 'fag', 'dick', 'cock', 'boob', 'boobs', 'lund', 'randi', 'sex', 'ass', 'tits'];
+function nameProblem(n) {
+  if (n.length < 3) return 'At least 3 letters, please';
+  if (n.length > 16) return 'Max 16 characters';
+  if (!/^[A-Za-z0-9_ .-]+$/.test(n)) return 'Use letters, numbers, spaces, _ . or -';
+  if (!/[A-Za-z]/.test(n)) return 'Add at least one letter';
+  if (/\s{2,}/.test(n)) return 'Only one space in a row';
+  const flat = n.toLowerCase().replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4|@/g, 'a').replace(/5|\$/g, 's').replace(/7/g, 't').replace(/[^a-z]/g, '');
+  const words = n.toLowerCase().replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e').replace(/4|@/g, 'a').replace(/5|\$/g, 's').split(/[^a-z]+/);
+  if (BAD.some(w => flat.includes(w)) || words.some(w => BAD_WORD.includes(w))) return 'Pick a friendlier name 🙂';
+  return '';
+}
+function setName(n) {
+  n = n.trim();
+  const bad = nameProblem(n); if (bad) return bad;
+  profile.name = n; profile.named = true; saveProfile(); renderProfile();
+  if (typeof netHello === 'function' && NET.ws) netHello('prof');
+  return '';
+}
+function openNamePick(first) {
+  $('nameOv').classList.add('show');
+  $('npTitle').textContent = first ? 'WELCOME TO WOBBLE PARTY!' : 'CHANGE YOUR NAME';
+  $('npSub').textContent = first ? 'Pick a name — other players will see it in online matches.' : 'Other players see this name in online matches.';
+  $('npInput').value = profile.named ? profile.name : randomName(); $('npErr').textContent = ''; $('npTag').textContent = '#' + profile.tag;
+  $('npCancel').style.display = first ? 'none' : '';
+  setTimeout(() => { try { $('npInput').focus(); $('npInput').select(); } catch (e) { /* ignore */ } }, 50);
+}
+function closeNamePick() { $('nameOv').classList.remove('show'); }
+$('npDice').addEventListener('click', () => { $('npInput').value = randomName(); $('npErr').textContent = ''; sfx('beep'); });
+$('npInput').addEventListener('input', () => { const v = $('npInput').value.trim(); $('npErr').textContent = v ? nameProblem(v) : ''; });
+$('npInput').addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') $('npOk').click(); });
+$('npOk').addEventListener('click', () => {
+  const err = setName($('npInput').value);
+  if (err) { $('npErr').textContent = err; sfx('lose'); return; }
+  closeNamePick(); sfx('win'); toast('👋 Hi ' + profile.name + '!'); if ($('profOv').classList.contains('show')) renderProfOv();
+});
+$('npCancel').addEventListener('click', () => { closeNamePick(); sfx('beep'); });
+// profile card: name, titles, stats
+function renderProfOv() {
+  const li = levelInfo(profile.xp);
+  $('pfName').textContent = profile.name; $('pfTag').textContent = '#' + profile.tag; $('pfTitle').textContent = '⭐ ' + profile.title;
+  $('pfFace').src = portrait(CHARS[charIdx], currentLook(), 200);
+  $('pfLv').textContent = 'Level ' + li.L; $('pfXp').style.width = (li.L >= MAX_LV ? 100 : li.rest / li.need * 100) + '%'; $('pfXpTxt').textContent = li.L >= MAX_LV ? 'MAX' : li.rest + ' / ' + li.need + ' XP';
+  $('pfStats').innerHTML = [['🎮', profile.rounds, 'rounds'], ['✅', profile.quals, 'qualified'], ['👑', profile.wins, 'crowns'], ['💥', profile.kos, 'knockouts'], ['🎒', profile.owned.length, 'items']].map(([i, v, l]) => '<div><b>' + i + ' ' + v + '</b><small>' + l + '</small></div>').join('');
+  const all = Object.entries(LV_TITLES).sort((a, b) => a[0] - b[0]);
+  $('pfTitles').innerHTML = all.map(([L, t]) => { const has = profile.titles.includes(t); return '<button class="tChip' + (t === profile.title ? ' on' : '') + (has ? '' : ' lk') + '" data-t="' + t + '"' + (has ? '' : ' disabled') + '>' + (has ? '' : '🔒 ') + t + (has ? '' : '<small>Lv ' + L + '</small>') + '</button>'; }).join('');
+  $('pfTitles').querySelectorAll('.tChip:not(.lk)').forEach(b => b.addEventListener('click', () => { profile.title = b.dataset.t; saveProfile(); renderProfOv(); renderProfile(); sfx('grab'); }));
+}
+function openProfile() { renderProfOv(); $('profOv').classList.add('show'); sfx('beep'); }
+$('pfClose').addEventListener('click', () => $('profOv').classList.remove('show'));
+$('pfEdit').addEventListener('click', () => openNamePick(false));
+$('pfRoad').addEventListener('click', () => { $('profOv').classList.remove('show'); openRoad(); });
+// level road: every level's reward, scroll to where you are
+function openRoad() {
+  const li = levelInfo(profile.xp), L = li.L;
+  $('rdLv').textContent = 'LEVEL ' + L; $('rdXp').style.width = (L >= MAX_LV ? 100 : li.rest / li.need * 100) + '%'; $('rdXpTxt').textContent = L >= MAX_LV ? 'MAX LEVEL' : li.rest + ' / ' + li.need + ' XP to level ' + (L + 1);
+  let h = '';
+  for (let k = 2; k <= 50; k++) {
+    const r = levelReward(k), st = k <= profile.lvClaimed ? 'got' : k === L + 1 ? 'next' : 'lk', big = r.item || r.title || LV_BIG[k];
+    const it = r.item && itemById(r.item);
+    h += '<div class="rdCard ' + st + (big ? ' big' : '') + '"><div class="rdL lil">' + k + '</div>' +
+      (it ? '<div class="rdSw" style="background:#' + it.color.toString(16).padStart(6, '0') + '"></div><b>' + it.name + '</b><small>color</small>' : '') +
+      (r.title ? '<div class="rdT">🏷️</div><b>“' + r.title + '”</b><small>title</small>' : '') +
+      '<div class="rdC"><i class="coin"></i>' + r.coins + '</div>' + (st === 'got' ? '<span class="rdOk">✔</span>' : '') + '</div>';
+  }
+  $('rdTrack').innerHTML = h;
+  $('roadOv').classList.add('show');
+  const cur = $('rdTrack').querySelector('.next') || $('rdTrack').lastElementChild;
+  if (cur && cur.scrollIntoView) setTimeout(() => cur.scrollIntoView({ inline: 'center', block: 'nearest' }), 30);
+  sfx('beep');
+}
+$('rdClose').addEventListener('click', () => $('roadOv').classList.remove('show'));
+$('lobShield').addEventListener('click', openRoad);
+$('lvlPill').addEventListener('click', openRoad);
+$('lobCard').addEventListener('click', openProfile);
+if (!profile.named) setTimeout(() => openNamePick(true), 400);
+window.__ca = { setName, nameProblem, grantLevels, levelInfo, NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
 requestAnimationFrame(frame);
 
 </script>
