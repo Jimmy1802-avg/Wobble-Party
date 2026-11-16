@@ -55,6 +55,29 @@
   #tJump{width:88px;height:88px;background:var(--gold)} #tJump i{font-size:32px} #tDive{background:#4ecdc4;color:#08343a} #tDash{background:#ff9f6b;color:#4a1a00} #tGrab{background:#c9a6ff;color:#2a0d57}
   #tPause{width:46px;height:46px;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;font-size:20px;box-shadow:none}
   #tPause i{font-size:20px;margin:0}
+  .legal{display:none;text-align:center;margin:16px 0 6px;font-weight:800;font-size:13px;opacity:.85;pointer-events:auto} .legal.on{display:block} .legal a{color:#fff}
+  /* daily missions */
+  .misCard{width:min(440px,100%);margin:18px auto 0;padding:12px 14px 10px;text-align:left;background:rgba(30,16,80,.55);border-radius:18px;position:relative;pointer-events:auto}
+  .misCard.hasClaim{border-color:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.35),0 0 24px rgba(255,210,63,.35)}
+  .misHead{display:flex;align-items:center;gap:8px;margin-bottom:6px} .misHead b{font-size:20px;color:#ffd23f} .misHead small{margin-left:auto;font-weight:800;opacity:.8;font-size:12px}
+  .misBadge{position:static;transform:none;font-size:11px;padding:3px 8px}
+  .misRow{display:flex;align-items:center;gap:8px;padding:6px 6px;border-radius:12px;margin-top:4px;background:rgba(255,255,255,.08)}
+  .misRow.ready{background:rgba(255,210,63,.22)} .misRow.got{opacity:.55}
+  .misIc{font-size:22px;width:28px;text-align:center} .misMid{flex:1;min-width:0} .misTxt{font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .misMid .gbar{display:block;width:100%;height:7px;margin-top:4px} .misN{font-weight:900;font-size:12px;opacity:.85;min-width:34px;text-align:right}
+  .misRw{display:flex;align-items:center;gap:3px;font-weight:900;font-size:14px;color:#ffd23f;min-width:46px;justify-content:flex-end} .misRw .coin{width:15px;height:15px}
+  .misOk{color:#7ee04a;font-weight:900;font-size:18px;min-width:46px;text-align:right}
+  .misClaim{border:0;border-radius:10px;padding:6px 10px;font-size:14px;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,#ffe57a,#ffc21a);box-shadow:0 3px 0 #b07a00;animation:pulseNew 1s ease-in-out infinite}
+  .misSwap{border:0;background:rgba(255,255,255,.14);border-radius:8px;cursor:pointer;font-size:13px;padding:3px 5px}
+  .misFoot,.misAll{font-weight:800;font-size:12px;opacity:.85;text-align:center;margin-top:7px} .misFoot .coin{width:13px;height:13px;vertical-align:-2px} .misAll{color:#7ee04a;opacity:1;font-size:13px}
+  .misRes{margin:12px auto 0;max-width:420px;text-align:left;font-size:13px} .misRes b{display:block;text-align:center;color:#ffd23f;margin-bottom:2px} .misRes .misRow{padding:4px 6px} .misRes .misTxt{font-size:13px}
+  /* emote wheel */
+  #emoWheel{display:none;position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,rgba(30,16,80,.35) 30%,rgba(30,16,80,.7));border:3px solid rgba(255,255,255,.35);pointer-events:auto;z-index:8}
+  #emoWheel.show{display:block;animation:emoIn .16s ease-out} @keyframes emoIn{from{transform:scale(.6);opacity:0}}
+  .emoB{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:34px;line-height:62px;padding:0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .08s}
+  .emoB.sel,.emoB:hover{transform:scale(1.22);background:#ffd23f}
+  #emoMid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:900;font-size:15px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);white-space:nowrap;pointer-events:none}
+  #tEmote{width:50px;height:50px;border-radius:14px;background:rgba(0,0,0,.35);box-shadow:none} #tEmote i{font-size:26px;margin:0}
   /* touch layout editor */
   body.tedit #hud{display:block!important;z-index:60;background:repeating-linear-gradient(45deg,rgba(20,30,70,.82) 0 22px,rgba(28,40,88,.82) 22px 44px)}
   body.tedit #hud > :not(#touch):not(#tEdBar){display:none!important} body.tedit #touch{display:block}
@@ -451,7 +474,9 @@
     <div class="tc tb" id="tDive"><i>🐬</i><span>DIVE</span><div class="cd"></div></div>
     <div class="tc tb" id="tGrab"><i>🤲</i><span>GRAB</span><div class="cd"></div></div>
     <div class="tc tb" id="tPause"><i>❚❚</i></div>
+    <div class="tc tb" id="tEmote"><i>😀</i></div>
   </div>
+  <div id="emoWheel"></div>
   <div id="tEdBar" class="panel"><span>Drag to move · tap to pick</span><span>Size of <b id="tEdName">JUMP</b></span><input type="range" id="tEdSize" min="0.6" max="1.6" step="0.05"><button id="tEdReset">Reset</button><button class="go" id="tEdDone">Save ✓</button></div>
 </div>
 
@@ -486,6 +511,7 @@
         <button class="mbtn mShop lil" id="goShop"><span class="ic">🛍️</span>SHOP<span class="dealBadge" id="dealBadge"></span></button>
         <div id="prof" class="stats"></div>
       </div>
+      <div class="misCard panel" id="misCard"><div class="misHead"><b class="lil">📋 DAILY MISSIONS</b><span class="dealBadge misBadge" id="misBadge"></span><small id="misTime"></small></div><div id="misList"></div></div>
       </div>
       <aside class="homeProf" id="homeProf">
         <div class="hpRibbon lil">🪪 MY PROFILE</div>
@@ -499,6 +525,7 @@
         <div class="hpBtns"><button class="hpBtn lil" id="hpEdit">✏️ PROFILE</button><button class="hpBtn road lil" id="hpRoad">⭐ LEVELS</button></div>
       </aside>
     </div>
+    <div class="legal" id="legal"><a href="about.html" target="_blank" rel="noopener">Game Info</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms &amp; Conditions</a></div>
   </section>
   <!-- PLAY -->
   <section id="scrPlay" class="scr lobby">
@@ -679,7 +706,7 @@ function warnTile(t, dur = 1.1) { if (t && t.state === 'solid') { t.state = 'war
 
 // ================================================================ game state
 const S = { phase: 'menu', T: 0, RT: 0, timer: 0, players: [], order: [], events: [], sweepers: [], balls: [], wind: null, dropT: 0, eventT: 0, ringT: 0, hubDown: false, fx: [] };
-function emit(type, msg, extra = {}) { S.events.push({ type, msg, ...extra }); }
+function emit(type, msg, extra = {}) { S.events.push({ type, msg, ...extra }); if (typeof botEmote === 'function') botEmote(type, extra); }
 // ---------------------------------------------------------------- CrazyGames SDK (does nothing on other sites)
 const CG = { ok: false, sdk: null, playing: false, loaded: false };
 (async () => {
@@ -818,6 +845,7 @@ function netOnRelay(from, d) {
   if (d.k === 'u' && NET.role === 'host') { d.fresh = true; NET.rep.set(from, d); return; }
   if (d.mid !== undefined && d.mid !== NET.mid) return; // from another round
   if (d.k === 's' && NET.client) return netApply(d);
+  if (d.k === 'em') { const ep = S.players[d.i]; if (ep && ep !== S.player) doEmote(ep, d.e, false); return; }
   if (d.k === 'o' && NET.client) { const p = S.player; if (d.x !== undefined) { p.x = d.x; p.y = d.y; p.z = d.z; } p.vx = d.vx; p.vy = d.vy; p.vz = d.vz; p.knockT = d.kt; p.grounded = false; p.diving = false; p.recoverT = 0; }
 }
 // ---------- host side
@@ -3155,6 +3183,93 @@ function textSprite(text, color, size = 40, scale = 0.011) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(w * scale, h * scale, 1); s.renderOrder = 10; return s;
 }
+// ================================================================ emotes: bubble over the bean + a little dance, synced online
+const EMOTES = [{ e: '👋', n: 'Hi!' }, { e: '😂', n: 'LOL' }, { e: '💃', n: 'Dance' }, { e: '😡', n: 'Grr' }, { e: '😭', n: 'Nooo' }, { e: '👑', n: 'GG' }, { e: '🤡', n: 'Clown' }, { e: '❤️', n: 'Love' }];
+const EMO = { open: false, sel: -1, ax: 0, ay: 0, t0: 0, cd: 0 };
+const emoTexCache = [];
+function emoTex(i) {
+  if (emoTexCache[i]) return emoTexCache[i];
+  const c = document.createElement('canvas'); c.width = 128; c.height = 140; const g = c.getContext('2d');
+  g.fillStyle = '#ffffff'; g.strokeStyle = 'rgba(42,17,80,.9)'; g.lineWidth = 6;
+  g.beginPath(); g.arc(64, 62, 54, 0, Math.PI * 2); g.moveTo(52, 112); g.lineTo(64, 134); g.lineTo(76, 112); g.fill(); g.stroke();
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(64, 62, 51, 0, Math.PI * 2); g.fill();
+  g.font = '64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(EMOTES[i].e, 64, 66);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; emoTexCache[i] = t; return t;
+}
+function doEmote(p, i, net = true) {
+  if (!p || p.out || i < 0 || i >= EMOTES.length) return;
+  if (p.isPlayer) {
+    const now = performance.now(); if (now < EMO.cd) return; EMO.cd = now + 1400;
+    if (S.phase === 'race' || S.phase === 'countdown') misBump('emote');
+    sfx('beep');
+  }
+  p.emoteI = i; p.emoteT = 2.4;
+  if (net && NET.inMatch) netRelay('all', { k: 'em', mid: NET.mid, i: S.players.indexOf(p), e: i });
+}
+function botEmote(type, ex) {
+  if (NET.client || !S.players) return;
+  const later = (p, opts, chance) => { if (p && p.bot && !p.isPlayer && Math.random() < chance) setTimeout(() => { if (S.players.includes(p) && !p.out) doEmote(p, pick(opts)); }, 400 + Math.random() * 900); };
+  if (type === 'ko') later(ex.killer, [1, 2, 5, 6], 0.4);
+  if (type === 'finish') later(ex.p, [0, 2, 5, 7], 0.3);
+  if (type === 'end') { later(ex.p, [5, 2, 0], 0.7); for (const q of S.players) if (q !== ex.p && !q.out) later(q, [4, 3, 1], 0.15); }
+  if (type === 'announce' && S.phase === 'countdown' && !S.botHi) { S.botHi = true; for (const q of S.players) later(q, [0, 0, 2, 1, 7], 0.22); }
+}
+function emoteAnim(b, p, dt, t) {
+  if (!(p.emoteT > 0)) { if (b.emo) b.emo.visible = false; if (b.emoBody) { b.body.rotation.y = 0; b.emoBody = false; } return; }
+  p.emoteT -= dt;
+  if (!b.emo) { b.emo = new THREE.Sprite(new THREE.SpriteMaterial({ map: emoTex(p.emoteI), depthTest: false, transparent: true })); b.emo.renderOrder = 11; b.root.add(b.emo); b.emoI = p.emoteI; }
+  if (b.emoI !== p.emoteI) { b.emo.material.map = emoTex(p.emoteI); b.emo.material.needsUpdate = true; b.emoI = p.emoteI; }
+  const age = 2.4 - p.emoteT, pop = age < 0.18 ? age / 0.18 * 1.2 : age < 0.3 ? 1.2 - (age - 0.18) / 0.12 * 0.2 : p.emoteT < 0.25 ? p.emoteT / 0.25 : 1;
+  b.emo.visible = true; b.emo.scale.set(0.95 * pop, 1.04 * pop, 1); b.emo.position.set(0, 3.05 + Math.sin(age * 5) * 0.06, 0);
+  if (!p.grounded || p.grabbing || p.grabbedBy || p.diving || p.pushT > 0 || p.speedNow > 1.5) return;
+  const i = p.emoteI;
+  if (i === 0 || i === 7) { b.arms[1].rotation.x = -2.7 + Math.sin(t * 12) * 0.35; if (i === 7) b.arms[0].rotation.x = -2.7 - Math.sin(t * 12) * 0.35; }
+  else if (i === 2) { b.body.rotation.y = Math.sin(t * 9) * 0.7; b.emoBody = true; b.arms[0].rotation.x = -2.6 + Math.sin(t * 9) * 0.6; b.arms[1].rotation.x = -2.6 - Math.sin(t * 9) * 0.6; b.body.position.y = Math.abs(Math.sin(t * 9)) * 0.12; }
+  else if (i === 1 || i === 6) { b.body.rotation.x = -0.25 + Math.sin(t * 20) * 0.08; b.arms[0].rotation.x = b.arms[1].rotation.x = -0.6 + Math.sin(t * 20) * 0.2; }
+  else if (i === 3) { b.arms[0].rotation.x = b.arms[1].rotation.x = -1.4 + Math.sin(t * 24) * 0.5; b.body.rotation.x = 0.25; }
+  else if (i === 4) { b.body.rotation.x = 0.45; b.arms[0].rotation.x = b.arms[1].rotation.x = -2.2; }
+  else if (i === 5) { b.arms[0].rotation.x = b.arms[1].rotation.x = -3.0; b.body.position.y = Math.abs(Math.sin(t * 7)) * 0.1; }
+}
+// ---- the wheel
+const canEmote = () => inRound() && S.player && !S.player.out;
+function emoOpen(sticky) {
+  if (!canEmote()) return;
+  EMO.open = true; EMO.sticky = !!sticky; EMO.sel = -1; EMO.ax = EMO.ay = 0; EMO.t0 = performance.now();
+  $('emoWheel').classList.add('show'); emoPaint();
+}
+function emoClose() { EMO.open = false; $('emoWheel').classList.remove('show'); }
+function emoFire(i) { emoClose(); doEmote(S.player, i); }
+function emoPaint() {
+  $('emoWheel').querySelectorAll('[data-emo]').forEach(el => el.classList.toggle('sel', +el.dataset.emo === EMO.sel));
+  $('emoMid').textContent = EMO.sel >= 0 ? EMOTES[EMO.sel].n : isTouch ? 'Tap one!' : 'Flick the mouse';
+}
+function emoMouse(e) {
+  EMO.ax = clamp(EMO.ax + e.movementX, -120, 120); EMO.ay = clamp(EMO.ay + e.movementY, -120, 120);
+  if (hyp(EMO.ax, EMO.ay) > 28) { const a = Math.atan2(EMO.ax, -EMO.ay); EMO.sel = ((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8; emoPaint(); }
+}
+{
+  const w = document.getElementById('emoWheel');
+  if (w) {
+    w.innerHTML = EMOTES.map((m, i) => { const a = i * Math.PI / 4; return '<button class="emoB" data-emo="' + i + '" style="left:calc(50% + ' + (Math.sin(a) * 92).toFixed(1) + 'px);top:calc(50% - ' + (Math.cos(a) * 92).toFixed(1) + 'px)">' + m.e + '</button>'; }).join('') + '<div id="emoMid"></div>';
+    w.addEventListener('click', e => { const b = e.target.closest('[data-emo]'); if (b) emoFire(+b.dataset.emo); else emoClose(); });
+    w.addEventListener('touchstart', e => { const b = e.target.closest('[data-emo]'); e.preventDefault(); if (b) emoFire(+b.dataset.emo); else emoClose(); }, { passive: false });
+  }
+}
+addEventListener('keydown', e => {
+  if (rebinding || e.repeat) return;
+  if (e.code === SET.keys.emote) { if (EMO.open && EMO.sticky) emoClose(); else if (!EMO.open) emoOpen(false); return; }
+  const d = /^Digit([1-8])$/.exec(e.code);
+  if (d && canEmote()) { emoFire(+d[1] - 1); return; }
+  if (e.code === 'Escape' && EMO.open) emoClose();
+});
+addEventListener('keyup', e => {
+  if (e.code !== SET.keys.emote || !EMO.open || EMO.sticky) return;
+  if (EMO.sel >= 0) emoFire(EMO.sel);
+  else if (performance.now() - EMO.t0 < 300) { EMO.sticky = true; emoPaint(); } // a quick tap leaves the wheel open: pick with 1-8 or the mouse
+  else emoClose();
+});
+setInterval(() => { if (EMO.open && !canEmote()) emoClose(); }, 250);
 let blobs = [];
 const lightHex = h => '#' + lighten(parseInt(h.slice(1), 16), 0.45).toString(16).padStart(6, '0');
 function buildBlobs() {
@@ -3199,6 +3314,7 @@ function animateBlob(b, dt, t) {
   if (p.grabbing) { b.arms[0].rotation.x = -2.9; b.arms[1].rotation.x = -2.9; b.body.rotation.x = -0.1; }
   if (p.grabbedBy) { b.legs[0].rotation.x = Math.sin(t * 22) * 0.9; b.legs[1].rotation.x = -Math.sin(t * 22) * 0.9; b.arms[0].rotation.x = -2 + Math.sin(t * 25) * 0.6; b.arms[1].rotation.x = -2 - Math.sin(t * 25) * 0.6; b.root.rotation.z = Math.sin(t * 14) * 0.25; }
   else b.root.rotation.z = 0;
+  emoteAnim(b, p, dt, t);
   // squash & stretch
   const target = p.landT > 0 ? 0.82 : !p.grounded && p.vy > 3 ? 1.12 : 1;
   b.squash += (target - b.squash) * Math.min(1, dt * 18);
@@ -3274,6 +3390,7 @@ function syncFx(dt) {
   for (const f of S.fx) {
     if (fxSeen.has(f)) continue; fxSeen.add(f);
     const p = f.p;
+    if (p && p.isPlayer && (f.type === 'jump' || f.type === 'dive' || f.type === 'grab' || f.type === 'throw' || (f.type === 'push' && f.hit))) misBump(f.type);
     switch (f.type) {
       case 'jump': puff(p.x, p.y + 0.1, p.z, 0xffffff, 4, 1.2, 0.4, 0.7); if (p.isPlayer) sfx('jump'); break;
       case 'flap': puff(p.x, p.y + 0.6, p.z, 0xffffff, 8, 2.5, 0.6, 0.6); if (p.isPlayer || near(p)) sfx('flap'); break;
@@ -3392,6 +3509,7 @@ addEventListener('pointerdown', unlockMusic); addEventListener('keydown', unlock
 function sfx(k) {
   switch (k) {
     case 'jump': tone(380, 0.18, 'sine', 0.07, 400); break;
+    case 'coin': tone(988, 0.08, 'square', 0.035, 0); tone(1319, 0.22, 'square', 0.035, 0, 0.07); break;
     case 'flap': tone(700, 0.1, 'triangle', 0.05, 300); tone(800, 0.1, 'triangle', 0.05, 300, 0.08); break;
     case 'dash': tone(900, 0.2, 'sawtooth', 0.025, -700); break;
     case 'dive': tone(520, 0.22, 'triangle', 0.05, -300); break;
@@ -3417,8 +3535,8 @@ function sfx(k) {
 }
 
 // ================================================================ settings (saved in this browser)
-const KEY_ACTIONS = [['forward', 'Move forward'], ['back', 'Move back'], ['left', 'Move left'], ['right', 'Move right'], ['jump', 'Jump (press again in the air to double jump)'], ['dash', 'Dash'], ['dive', 'Dive'], ['push', 'Push (mouse click also works)'], ['grab', 'Grab / throw'], ['mute', 'Mute sound']];
-const DEFAULT_KEYS = { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', dive: 'KeyC', push: 'KeyJ', grab: 'KeyE', mute: 'KeyM' };
+const KEY_ACTIONS = [['forward', 'Move forward'], ['back', 'Move back'], ['left', 'Move left'], ['right', 'Move right'], ['jump', 'Jump (press again in the air to double jump)'], ['dash', 'Dash'], ['dive', 'Dive'], ['push', 'Push (mouse click also works)'], ['grab', 'Grab / throw'], ['emote', 'Emote wheel (hold, flick the mouse, let go)'], ['mute', 'Mute sound']];
+const DEFAULT_KEYS = { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', dive: 'KeyC', push: 'KeyJ', grab: 'KeyE', emote: 'KeyT', mute: 'KeyM' };
 const PRESETS = {
   low: { res: 0.6, shadows: 'off', aa: false, bloom: false, grade: false, particles: 0.5, sparkles: false },
   medium: { res: 0.8, shadows: 'low', aa: false, bloom: true, grade: true, particles: 1, sparkles: true },
@@ -3465,6 +3583,7 @@ addEventListener('blur', () => { for (const k in input.keys) input.keys[k] = fal
 renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
 renderer.domElement.addEventListener('mousedown', e => {
   if (performance.now() - lastTouchT < 900) return; // a finger tap also fakes a mouse click — the touch buttons handle those
+  if (EMO.open) { if (EMO.sel >= 0) emoFire(EMO.sel); else emoClose(); return; }
   if (e.button === 2) { input.rmb = true; return; }
   if (e.button === 0) {
     // a click always (re)tries to grab the mouse: rounds that start on their own (countdowns, online) can't lock it without a click
@@ -3474,6 +3593,7 @@ renderer.domElement.addEventListener('mousedown', e => {
 });
 addEventListener('mouseup', e => { if (e.button === 2) input.rmb = false; });
 addEventListener('mousemove', e => {
+  if (EMO.open) { emoMouse(e); return; }
   if (input.locked || input.rmb) { input.yaw -= e.movementX * 0.0026 * SET.sens; input.pitch = clamp(input.pitch + e.movementY * 0.0022 * SET.sens * (SET.invertY ? -1 : 1), 0.05, 1.25); }
 });
 // in a round you can play (countdown, racing, or an online round while paused overlays are closed)
@@ -3498,9 +3618,9 @@ document.addEventListener('pointerlockerror', () => { input.lockFailed = true; }
 setInterval(() => { const h = $('lockHint'); if (h) h.classList.toggle('show', !isTouch && inRound() && !input.locked && !input.rmb); }, 150);
 // ================================================================ touch controls (phones & tablets) + layout editor
 // default spots in px from a screen corner: x>0 from the left, x<0 from the right; y>0 from the top, y<0 from the bottom
-const T_DEF = { joy: [125, -118], tJump: [-84, -92], tDive: [-186, -60], tPush: [-190, -158], tDash: [-80, -200], tGrab: [-284, -60], tPause: [40, 96] };
-const T_BASE = { joy: 140, tJump: 88, tPause: 46 }; // everything else is 68px
-const T_NAME = { joy: 'MOVE STICK', tJump: 'JUMP', tDive: 'DIVE', tPush: 'PUSH', tDash: 'DASH', tGrab: 'GRAB', tPause: 'PAUSE' };
+const T_DEF = { joy: [125, -118], tJump: [-84, -92], tDive: [-186, -60], tPush: [-190, -158], tDash: [-80, -200], tGrab: [-284, -60], tPause: [40, 96], tEmote: [40, 156] };
+const T_BASE = { joy: 140, tJump: 88, tPause: 46, tEmote: 50 }; // everything else is 68px
+const T_NAME = { joy: 'MOVE STICK', tJump: 'JUMP', tDive: 'DIVE', tPush: 'PUSH', tDash: 'DASH', tGrab: 'GRAB', tPause: 'PAUSE', tEmote: 'EMOTES' };
 var TOUCH_READY = false;
 let isTouch = false, touchSeen = false;
 const TED = { on: false, sel: 'tJump', drag: null, back: false };
@@ -3525,7 +3645,7 @@ function applyTouchMode() {
   if (was !== isTouch && TOUCH_READY) refreshKeyLabels();
 }
 function tSpot(id) {
-  const L = SET.touchLayout[id], W = innerWidth, H = innerHeight, k = id === 'tPause' ? 1 : SET.touchSize;
+  const L = SET.touchLayout[id], W = innerWidth, H = innerHeight, k = id === 'tPause' || id === 'tEmote' ? 1 : SET.touchSize;
   if (L && L.x != null) return { x: L.x * W, y: L.y * H, s: L.s || 1 };
   const [dx, dy] = T_DEF[id];
   return { x: dx >= 0 ? dx * k : W + dx * k, y: dy >= 0 ? dy : H + dy * k, s: (L && L.s) || 1 };
@@ -3536,7 +3656,7 @@ function layoutTouch() {
   $('touch').style.opacity = TED.on ? 1 : SET.touchOpacity;
   for (const id in T_DEF) {
     const el = $(id), p = tSpot(id);
-    el._sc = p.s * (id === 'tPause' ? 1 : SET.touchSize);
+    el._sc = p.s * (id === 'tPause' || id === 'tEmote' ? 1 : SET.touchSize);
     const half = (T_BASE[id] || 68) * el._sc / 2 + 4;
     const x = clamp(p.x, half, Math.max(half, innerWidth - half)), y = clamp(p.y, half, Math.max(half, innerHeight - half));
     if (id === 'joy') { el._hx = x; el._hy = y; if (jid !== null && SET.joyMode === 'float') continue; }
@@ -3599,6 +3719,9 @@ for (const [id, act] of [['tJump', 'jump'], ['tDash', 'dash'], ['tDive', 'dive']
   const up = e => { e.preventDefault(); input.keys[code()] = false; el.classList.remove('dn'); };
   el.addEventListener('touchend', up, { passive: false }); el.addEventListener('touchcancel', up, { passive: false });
 }
+const tEmote = $('tEmote');
+tEmote.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); if (TED.on) return; if (EMO.open) emoClose(); else emoOpen(true); }, { passive: false });
+tEmote.addEventListener('click', () => { if (TED.on) return; if (EMO.open) emoClose(); else emoOpen(true); });
 const tPause = $('tPause');
 tPause.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); if (TED.on) return; if (playing() && !paused) setPaused(true); }, { passive: false });
 tPause.addEventListener('click', e => { if (!TED.on && playing() && !paused) setPaused(true); });
@@ -4295,6 +4418,9 @@ function showResults() {
   profile.xp += xp; profile.coins += coins; if (champion) profile.wins++;
   profile.rounds++; if (qualified) profile.quals++; profile.kos += p.kos || 0;
   if (SHOW.on && SHOW.round === 1) profile.shows = (profile.shows || 0) + 1; // a new show started (for win rate)
+  misBump('rounds'); if (qualified) misBump('quals'); misBump('kos', p.kos || 0);
+  if (race && p.finished && p.place <= 3) misBump('top3');
+  if (finalRound) misBump('final'); if (champion) misBump('win');
   const lvGot = grantLevels();
   saveProfile(); renderProfile();
   const newly = SHOP.cos.filter(c => reqState(c) && reqState(c).done && !unlockedBefore.includes(c.id));
@@ -4312,7 +4438,8 @@ function showResults() {
   if (team) { const sc = S.teamScores, tot = Math.max(1, sc[0] + sc[1]); sub = TEAM_NAME[S.teamWin] + ' team wins · RED ' + Math.round(sc[0] / tot * 100) + '% vs BLUE ' + Math.round(sc[1] / tot * 100) + '%' + (SHOW.on || qualified ? '' : ''); if (SHOW.on && qualified) sub += ' · on to Round ' + (SHOW.round + 1) + '!'; }
   $('resSub').textContent = sub;
   $('resList').innerHTML = S.ranking.map(o => '<div class="rr' + (o.isPlayer ? ' me' : '') + (S.qualified.includes(o) ? ' q' : '') + '"><span class="pl">#' + o.place + '</span><span class="dot" style="background:#' + o.ch.color.toString(16).padStart(6, '0') + '"></span>' + o.name + (o.isPlayer ? '' : ' <i>' + o.ch.tag + '</i>') + '<span class="k">' + (S.qualified.includes(o) ? '✔ ' : '') + (team ? '<b style="color:#' + TEAM_COL[o.team].toString(16).padStart(6, '0') + '">' + TEAM_NAME[o.team] + '</b> · ' + (o.painted || 0) + ' tiles' : race ? (o.finished ? o.finishT.toFixed(1) + 's' : o.burned ? 'lava' : 'DNF') : o.out ? 'out' : 'survived') + '</span></div>').join('');
-  $('reward').innerHTML = '+' + xp + ' XP · +' + coins + ' <i class="coin" style="width:16px;height:16px;vertical-align:-2px"></i>' + lvUpHtml(lvGot) + goalHtml(newly);
+  $('reward').innerHTML = '+' + xp + ' XP · +' + coins + ' <i class="coin" style="width:16px;height:16px;vertical-align:-2px"></i>' + lvUpHtml(lvGot) + goalHtml(newly)
+  $('reward').innerHTML += '<div class="misRes"><b>📋 DAILY MISSIONS</b>' + misRowsHtml(true) + '</div>';
   $('resBtns').style.display = next ? 'none' : 'flex';
   $('quitShow').style.display = next ? 'inline-block' : 'none';
   $('resCount').style.display = 'none';
@@ -4325,6 +4452,7 @@ function showResults() {
   netAfterResults(); // online host: start the next round for everyone who qualified
 }
 function toMenu() {
+  saveProfile(); renderMis();
   if (NET.inMatch || NET.room) netLeave();
   clearAdvance(); setPaused(false); SHOW.on = false;
   $('results').classList.remove('show'); $('hud').style.display = 'none'; $('menu').classList.add('show'); S.phase = 'menu';
@@ -4387,11 +4515,11 @@ function refreshKeyLabels() {
   const rb = $('rbKeys');
   if (rb && isTouch) rb.innerHTML = [
     ['🏃 Move', 'LEFT STICK'], ['👆 Look around', 'SWIPE'], ['🦘 Jump · double jump', 'JUMP ×2'], ['🐬 Dive', 'DIVE'],
-    ['💨 Dash', 'DASH'], ['👊 Push', 'PUSH'], ['🤲 Grab & throw', 'GRAB → PUSH'], ['⏸️ Pause', '❚❚'],
+    ['💨 Dash', 'DASH'], ['👊 Push', 'PUSH'], ['🤲 Grab & throw', 'GRAB → PUSH'], ['😀 Emotes', '😀'], ['⏸️ Pause', '❚❚'],
   ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
   else if (rb) rb.innerHTML = [
     ['🏃 Move', [K.forward, K.left, K.back, K.right].map(keyLabel).join(' ')], ['🖱️ Look around', 'MOUSE'], ['🦘 Jump · double jump', keyLabel(K.jump) + ' ×2'], ['🐬 Dive', keyLabel(K.dive)],
-    ['💨 Dash', keyLabel(K.dash)], ['👊 Push', 'CLICK'], ['🤲 Grab & throw', keyLabel(K.grab)], ['🔇 Sound on/off', keyLabel(K.mute)], ['⏸️ Pause', 'ESC'],
+    ['💨 Dash', keyLabel(K.dash)], ['👊 Push', 'CLICK'], ['🤲 Grab & throw', keyLabel(K.grab)], ['😀 Emotes', keyLabel(K.emote) + ' / 1-8'], ['🔇 Sound on/off', keyLabel(K.mute)], ['⏸️ Pause', 'ESC'],
   ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
 }
 // ---------------------------------------------------------------- settings screen
@@ -4723,6 +4851,98 @@ refreshHero();
 $('lobShield').addEventListener('click', openRoad);
 $('lvlPill').addEventListener('click', openRoad);
 $('lobCard').addEventListener('click', openProfile);
+
+// ================================================================ daily missions (3 a day, same for the whole day, one free swap)
+const MIS_POOL = [
+  { k: 'rounds', n: [3, 5], t: n => 'Play ' + n + ' rounds', c: 30, ic: '🎮' },
+  { k: 'quals', n: [2, 3], t: n => 'Qualify ' + n + ' times', c: 40, ic: '✅' },
+  { k: 'kos', n: [2, 3], t: n => 'Knock out ' + n + ' beans', c: 45, ic: '💥' },
+  { k: 'grab', n: [5, 8], t: n => 'Grab ' + n + ' beans', c: 30, ic: '🤲' },
+  { k: 'throw', n: [2, 3], t: n => 'Throw ' + n + ' beans', c: 40, ic: '🌀' },
+  { k: 'push', n: [10, 15], t: n => 'Push beans ' + n + ' times', c: 30, ic: '👊' },
+  { k: 'jump', n: [40, 60], t: n => 'Jump ' + n + ' times', c: 25, ic: '🦘' },
+  { k: 'dive', n: [8, 12], t: n => 'Dive ' + n + ' times', c: 25, ic: '🐬' },
+  { k: 'top3', n: [1, 2], t: n => 'Finish a race in the top 3' + (n > 1 ? ' ×' + n : ''), c: 45, ic: '🏁' },
+  { k: 'emote', n: [3, 5], t: n => 'Use ' + n + ' emotes in matches', c: 20, ic: '😂' },
+  { k: 'final', n: [1], t: () => 'Reach a final', c: 50, ic: '👑' },
+  { k: 'win', n: [1], t: () => 'Win a show', c: 80, ic: '🏆', hard: true },
+];
+const MIS_BONUS = 50;
+const misDef = k => MIS_POOL.find(m => m.k === k);
+const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+function misMake(def, rnd) { const n = def.n[Math.floor(rnd() * def.n.length)]; return { k: def.k, n, have: 0, done: false, claimed: false }; }
+function misToday() {
+  const k = dayKey();
+  if (!profile.mis || profile.mis.day !== k) {
+    let h = 7; for (const ch of k + '#' + profile.tag) h = (Math.imul(h, 31) + ch.charCodeAt(0)) | 0;
+    const rnd = mulberry32(h >>> 0), list = [];
+    while (list.length < 3) {
+      const def = MIS_POOL[Math.floor(rnd() * MIS_POOL.length)];
+      if (list.some(m => m.k === def.k) || (def.hard && list.some(m => misDef(m.k).hard))) continue;
+      list.push(misMake(def, rnd));
+    }
+    profile.mis = { day: k, list, swap: false, bonus: false };
+    saveProfile();
+  }
+  return profile.mis;
+}
+const misText = m => misDef(m.k).t(m.n);
+function misBump(k, n = 1) {
+  if (!n) return;
+  for (const m of misToday().list) {
+    if (m.k !== k || m.done) continue;
+    m.have = Math.min(m.n, m.have + n);
+    if (m.have >= m.n) { m.done = true; toast('📋 Mission complete: ' + misText(m) + '!'); sfx('coin'); }
+  }
+  if (S.phase === 'menu' || S.phase === 'over') renderMis();
+}
+function misClaimable() { return misToday().list.filter(m => m.done && !m.claimed).length; }
+function misClaim(i) {
+  const st = misToday(), m = st.list[i]; if (!m || !m.done || m.claimed) return;
+  const c = misDef(m.k).c; m.claimed = true; profile.coins += c; profile.xp += c * 3;
+  let msg = '+' + c + ' coins · +' + c * 3 + ' XP';
+  if (!st.bonus && st.list.every(x => x.claimed)) { st.bonus = true; profile.coins += MIS_BONUS; msg += ' · ALL DONE BONUS +' + MIS_BONUS + '!'; }
+  const lv = grantLevels(); if (lv && lv.length) msg += ' · LEVEL UP!';
+  saveProfile(); renderProfile(); refreshHero(); renderMis(); sfx('coin'); toast(msg);
+}
+function misSwap(i) {
+  const st = misToday(), m = st.list[i]; if (!m || m.done || st.swap) return;
+  const free = MIS_POOL.filter(d => !st.list.some(x => x.k === d.k) && !(d.hard && st.list.some(x => misDef(x.k).hard)));
+  st.list[i] = misMake(free[Math.floor(Math.random() * free.length)], Math.random); st.swap = true;
+  saveProfile(); renderMis(); sfx('beep');
+}
+function misTimeLeft() {
+  const d = new Date(), end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1), mins = Math.max(1, Math.round((end - d) / 60000));
+  return (mins >= 60 ? Math.floor(mins / 60) + 'h ' : '') + (mins % 60) + 'm';
+}
+function misRowsHtml(compact) {
+  const st = misToday();
+  return st.list.map((m, i) => {
+    const d = misDef(m.k), k = m.have / m.n;
+    const right = m.claimed ? '<span class="misOk">✔</span>' : m.done ? '<button class="misClaim lil" data-claim="' + i + '">CLAIM</button>' : '<span class="misRw"><i class="coin"></i>' + d.c + '</span>';
+    const swap = !compact && !m.done && !st.swap ? '<button class="misSwap" data-swap="' + i + '" title="Swap this mission (once a day)">🔄</button>' : '';
+    return '<div class="misRow' + (m.claimed ? ' got' : m.done ? ' ready' : '') + '"><span class="misIc">' + d.ic + '</span><div class="misMid"><div class="misTxt">' + misText(m) + '</div><div class="gbar"><i style="width:' + (k * 100).toFixed(0) + '%"></i></div></div><small class="misN">' + m.have + '/' + m.n + '</small>' + swap + right + '</div>';
+  }).join('');
+}
+function renderMis() {
+  const st = misToday(), n = misClaimable(), all = st.list.every(m => m.claimed);
+  const card = $('misCard'); if (!card) return;
+  $('misList').innerHTML = misRowsHtml(false) + (all ? '<div class="misAll">🎉 All done for today! New missions in ' + misTimeLeft() + '</div>' : '<div class="misFoot">Finish all 3 for a <b>+' + MIS_BONUS + '</b> <i class="coin"></i> bonus</div>');
+  $('misTime').textContent = '⏱ new in ' + misTimeLeft();
+  $('misBadge').textContent = n ? n + ' READY' : ''; $('misBadge').style.display = n ? '' : 'none';
+  card.classList.toggle('hasClaim', n > 0);
+}
+$('misCard').addEventListener('click', e => {
+  const c = e.target.closest('[data-claim]'); if (c) { e.stopPropagation(); return misClaim(+c.dataset.claim); }
+  const w = e.target.closest('[data-swap]'); if (w) { e.stopPropagation(); return misSwap(+w.dataset.swap); }
+});
+$('reward').addEventListener('click', e => { const c = e.target.closest('[data-claim]'); if (c) { misClaim(+c.dataset.claim); $('reward').querySelector('.misRes').innerHTML = '<b>📋 DAILY MISSIONS</b>' + misRowsHtml(true); } });
+setInterval(() => { if (S.phase === 'menu') renderMis(); }, 30000);
+renderMis();
+{ // info / privacy / terms links: only on our own website (game portals have their own pages and don't allow outside links)
+  const h = (window.location && location.hostname) || '';
+  if (h.endsWith('.railway.app') || h === 'localhost' || h === '127.0.0.1' || window.WOBBLE_LEGAL) $('legal').classList.add('on');
+}
 
 window.__ca = { openTouchEditor, closeTouchEditor, layoutTouch, TED, setName, nameProblem, grantLevels, levelInfo, NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
 requestAnimationFrame(frame);

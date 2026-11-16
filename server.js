@@ -24,7 +24,8 @@ const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
   if (url === '/crazygames-build.zip') return sendBuildZip(res);
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok ' + clients.size + ' online, ' + rooms.size + ' rooms'); }
-  const rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
+  let rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '').replace(/\/+$/, '');
+  if (/^(about|privacy|terms)$/.test(rel)) rel += '.html'; // nice links: /about, /privacy, /terms
   const file = path.normalize(path.join(PUBLIC, rel));
   if (!file.startsWith(PUBLIC)) { res.writeHead(403); return res.end(); }
   fs.stat(file, (err, st) => {
