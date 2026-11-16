@@ -92,34 +92,67 @@ function newCode() { let c; do { c = ''; for (let i = 0; i < 5; i++) c += CODE_C
 const send = (c, m) => { try { c.ws.send(JSON.stringify(m)); } catch (e) { /* closed */ } };
 const clean = (s, n) => String(s || '').replace(/[<>&"'`\\]/g, '').trim().slice(0, n);
 
+// Quick Match fillers: when there aren't enough people online, players with human-style names
+// "join" the lobby one by one while it counts down, and play as bots in the match.
+const FILL_NAMES = ['Aarav', 'zoe_plays', 'Mihir23', 'LunaLuv', 'Kenji_K', 'xX_Dino_Xx', 'ProGamer_99', 'Ishaan', 'mia.bean', 'TacoTom', 'Riya_07', 'Leo', 'NoobSlayer', 'Sara_K', 'potatoKing', 'Arjun', 'chloe.x', 'Vikram_V', 'BeanBoss', 'Ananya', 'Max_2011', 'sunny_side', 'Kabir', 'emma', 'WobbleWiz', 'Yuki', 'Rohan_R', 'lilpickle', 'DJ_Jelly', 'Noah', 'Meera', 'ZoomZoom', 'Diego', 'tiny_tim', 'Priya', 'GG_Ez', 'Omar', 'bubbles22', 'Kai', 'Nisha_N', 'FlopMaster', 'Ava', 'Rahul', 'cookie_cat', 'Liam', 'Tara', 'JumpyJoe', 'Sofia', 'Dev', 'pancake', 'Guest4821', 'Guest377', 'Guest9054', 'Guest1206'];
+let fillId = 0;
+function scheduleFillers(r) {
+  // spread 7 arrivals over the wait; the last one lands just before the match starts
+  const n = MAX_PLAYERS - 1, span = QUICK_WAIT_MS - 900;
+  const times = Array.from({ length: n }, () => 600 + Math.random() * (span - 600)).sort((a, b) => a - b);
+  times[n - 1] = span;
+  r.fillTimers = times.map(t => setTimeout(() => addFiller(r), t));
+}
+function addFiller(r) {
+  if (r.state !== 'waiting' || !rooms.has(r.code) || r.order.length + r.fillers.length >= MAX_PLAYERS) return;
+  const used = new Set(r.fillers.map(f => f.name));
+  let name; do { name = FILL_NAMES[crypto.randomInt(FILL_NAMES.length)]; } while (used.has(name));
+  const f = { id: 'f' + (++fillId), name, ci: crypto.randomInt(8), look: null, bot: true };
+  r.fillers.push(f); r.seq.push(f.id);
+  startSoonIfFull(r);
+  broadcastRoom(r);
+}
+// once the lobby shows 8/8, start a moment later instead of making everyone wait out the timer
+function startSoonIfFull(r) {
+  if (r.kind !== 'quick' || r.state !== 'waiting' || r.order.length + r.fillers.length < MAX_PLAYERS) return;
+  const at = Date.now() + 1500;
+  if (r.goAt <= at) return;
+  clearTimeout(r.timer); r.goAt = at; r.timer = setTimeout(() => quickGo(r), 1500);
+}
 function roomInfo(r) {
-  return { t: 'room', code: r.code, kind: r.kind, host: r.host, state: r.state, goAt: r.goAt || 0, players: r.order.map(id => { const c = clients.get(id); return { id, name: c.name, ci: c.ci, look: c.look }; }) };
+  const real = id => { const c = clients.get(id); return { id, name: c.name, ci: c.ci, look: c.look }; };
+  // everyone is listed in the order they arrived, so real players and fillers look the same
+  const players = r.kind === 'quick' ? r.seq.map(id => (typeof id === 'string' ? r.fillers.find(f => f.id === id) : r.order.includes(id) && real(id))).filter(Boolean) : r.order.map(real);
+  return { t: 'room', code: r.code, kind: r.kind, host: r.host, state: r.state, goAt: r.goAt || 0, players };
 }
 function broadcastRoom(r) { const info = roomInfo(r); for (const id of r.order) send(clients.get(id), info); }
 function makeRoom(kind, hostId) {
-  const r = { code: newCode(), kind, host: hostId, state: 'waiting', order: [], created: Date.now(), timer: null, goAt: 0 };
+  const r = { code: newCode(), kind, host: hostId, state: 'waiting', order: [], seq: [], fillers: [], fillTimers: [], created: Date.now(), timer: null, goAt: 0 };
   rooms.set(r.code, r);
-  if (kind === 'quick') { r.goAt = Date.now() + QUICK_WAIT_MS; r.timer = setTimeout(() => quickGo(r), QUICK_WAIT_MS); }
+  if (kind === 'quick') { r.goAt = Date.now() + QUICK_WAIT_MS; r.timer = setTimeout(() => quickGo(r), QUICK_WAIT_MS); scheduleFillers(r); }
   return r;
 }
+function stopRoomTimers(r) { clearTimeout(r.timer); for (const t of r.fillTimers || []) clearTimeout(t); }
 function quickGo(r) {
   if (r.state !== 'waiting' || !rooms.has(r.code)) return;
-  clearTimeout(r.timer); r.state = 'playing';
+  stopRoomTimers(r); r.state = 'playing';
   broadcastRoom(r);
   for (const id of r.order) send(clients.get(id), { t: 'go', host: r.host });
 }
 function joinRoom(c, r) {
   leaveRoom(c);
-  r.order.push(c.id); c.room = r.code;
+  if (r.kind === 'quick' && r.order.length + r.fillers.length >= MAX_PLAYERS && r.fillers.length) { const f = r.fillers.pop(); r.seq = r.seq.filter(id => id !== f.id); } // make room for a real person
+  r.order.push(c.id); r.seq.push(c.id); c.room = r.code;
   if (!clients.has(r.host) || !r.order.includes(r.host)) r.host = c.id;
+  startSoonIfFull(r);
   broadcastRoom(r);
   if (r.kind === 'quick' && r.order.length >= MAX_PLAYERS) quickGo(r);
 }
 function leaveRoom(c) {
   const r = c.room && rooms.get(c.room); c.room = null;
   if (!r) return;
-  r.order = r.order.filter(id => id !== c.id);
-  if (!r.order.length) { clearTimeout(r.timer); rooms.delete(r.code); return; }
+  r.order = r.order.filter(id => id !== c.id); r.seq = r.seq.filter(id => id !== c.id);
+  if (!r.order.length) { stopRoomTimers(r); rooms.delete(r.code); return; }
   let hostChanged = false;
   if (r.host === c.id) { r.host = r.order[0]; hostChanged = true; }
   for (const id of r.order) send(clients.get(id), { t: 'left', id: c.id, host: r.host, hostChanged });

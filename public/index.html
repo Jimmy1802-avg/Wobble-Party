@@ -319,6 +319,8 @@
   .onBtn{pointer-events:auto;cursor:pointer;flex:1;border:0;border-radius:12px;padding:9px 6px;font-size:14px;white-space:nowrap;color:#fff;transition:transform .12s}
   .onBtn:hover{transform:translateY(-2px) scale(1.04)} .onBtn.qm{background:linear-gradient(180deg,#ffb347,#ff7a1a);box-shadow:0 4px 0 #b3520c} .onBtn.fr{background:linear-gradient(180deg,#5fd8ff,#2ba8e0);box-shadow:0 4px 0 #1b6f99}
   #netOv{z-index:26;background:rgba(20,12,50,.6)}
+  #lockHint{position:fixed;left:50%;top:58%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;display:none;font-size:22px;color:#fff;background:rgba(20,12,50,.72);border:3px solid rgba(255,255,255,.6);border-radius:16px;padding:10px 20px;text-shadow:0 2px 0 rgba(0,0,0,.4);animation:hintPulse 1.2s ease-in-out infinite alternate}
+  #lockHint.show{display:block} @keyframes hintPulse{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.06)}}
   #nameOv{z-index:30;background:rgba(20,12,50,.75)} #profOv,#roadOv{z-index:27;background:rgba(20,12,50,.6)}
   .npBox{width:min(520px,94vw);text-align:center;padding:24px;pointer-events:auto} .npTitle{font-size:34px} .npSub{font-weight:800;opacity:.85;margin:6px 0 14px}
   .npRow{display:flex;align-items:center;justify-content:center;gap:8px} .npRow input{pointer-events:auto;font:inherit;font-family:"Lilita One";font-size:30px;border:0;border-radius:14px;padding:8px 14px;width:280px;text-align:center;color:#2b2140}
@@ -537,6 +539,7 @@
 </div>
 <div id="toast" class="lil"></div>
 <div id="fps" class="lil"></div>
+<div id="lockHint" class="lil">🖱️ CLICK TO CONTROL THE CAMERA</div>
 <div id="nameOv" class="ov"><div class="box panel npBox">
   <div class="lil npTitle" id="npTitle">WELCOME!</div><p class="npSub" id="npSub"></p>
   <div class="npRow"><input id="npInput" maxlength="16" autocomplete="off" spellcheck="false"><span class="npTag" id="npTag">#0000</span><button class="npDice" id="npDice" title="Random name">🎲</button></div>
@@ -723,8 +726,9 @@ function netBotLook(ci) {
   return { paint: Math.random() < 0.35 ? pick(SHOP.paint).id : 'c_default', hat: Math.random() < 0.4 ? pick(SHOP.hat).id : 'h_none', cos: Math.random() < 0.45 && cos.length ? pick(cos).id : '' };
 }
 function netLineup(fill) {
-  const humans = NET.room.players.map(p => ({ id: p.id, name: p.name, ci: p.ci, look: p.look, bot: false }));
-  const out = humans.slice(0, 8), names = BOT_NAMES.slice().sort(() => Math.random() - 0.5);
+  // real players keep their id; Quick Match fillers from the lobby become bots with the same name and character
+  const out = NET.room.players.slice(0, 8).map(p => p.bot ? { id: 0, name: p.name, ci: p.ci, look: netBotLook(p.ci), bot: true } : { id: p.id, name: p.name, ci: p.ci, look: p.look, bot: false });
+  const taken = new Set(out.map(e => e.name)), names = BOT_NAMES.filter(n => !taken.has(n)).sort(() => Math.random() - 0.5);
   while (fill && out.length < 8) { const ci = (Math.random() * CHARS.length) | 0; out.push({ id: 0, name: names.pop(), ci, look: netBotLook(ci), bot: true }); }
   return out;
 }
@@ -3428,7 +3432,8 @@ renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
 renderer.domElement.addEventListener('mousedown', e => {
   if (e.button === 2) { input.rmb = true; return; }
   if (e.button === 0) {
-    if (playing() && !input.locked && !input.lockFailed && !isTouch) { requestLock(); return; }
+    // a click always (re)tries to grab the mouse: rounds that start on their own (countdowns, online) can't lock it without a click
+    if (inRound() && !input.locked && !isTouch) { input.lockFailed = false; requestLock(); return; }
     pressed.LMB = true;
   }
 });
@@ -3436,16 +3441,26 @@ addEventListener('mouseup', e => { if (e.button === 2) input.rmb = false; });
 addEventListener('mousemove', e => {
   if (input.locked || input.rmb) { input.yaw -= e.movementX * 0.0026 * SET.sens; input.pitch = clamp(input.pitch + e.movementY * 0.0022 * SET.sens * (SET.invertY ? -1 : 1), 0.05, 1.25); }
 });
+// in a round you can play (countdown, racing, or an online round while paused overlays are closed)
+const inRound = () => (S.phase === 'countdown' || S.phase === 'race') && !paused && !$('menu').classList.contains('show') && !$('settings').classList.contains('show');
 function requestLock() {
   if (isTouch) return;
-  try { const r = renderer.domElement.requestPointerLock(); if (r && r.catch) r.catch(() => { input.lockFailed = true; }); } catch (e) { input.lockFailed = true; }
+  try {
+    const el = renderer.domElement;
+    let r;
+    try { r = el.requestPointerLock({ unadjustedMovement: true }); } catch (e) { r = el.requestPointerLock(); }
+    if (r && r.catch) r.catch(() => { try { const r2 = el.requestPointerLock(); if (r2 && r2.catch) r2.catch(() => { input.lockFailed = true; }); } catch (e) { input.lockFailed = true; } });
+  } catch (e) { input.lockFailed = true; }
   setTimeout(() => { if (!input.locked) input.lockFailed = true; }, 600);
 }
 document.addEventListener('pointerlockchange', () => {
   const was = input.locked; input.locked = document.pointerLockElement === renderer.domElement;
   if (input.locked) input.lockFailed = false;
-  if (was && !input.locked && playing()) setPaused(true);
+  if (was && !input.locked && inRound()) setPaused(true);
 });
+document.addEventListener('pointerlockerror', () => { input.lockFailed = true; });
+// "click to look around" hint whenever a round is running but the mouse isn't captured
+setInterval(() => { const h = $('lockHint'); if (h) h.classList.toggle('show', !isTouch && inRound() && !input.locked && !input.rmb); }, 150);
 // touch controls
 const isTouch = ('ontouchstart' in window) || (navigator && navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 if (isTouch) {
