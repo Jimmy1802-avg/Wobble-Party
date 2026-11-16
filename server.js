@@ -9,6 +9,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const https = require('https');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 8080;
 const PUBLIC = path.join(__dirname, 'public');
@@ -20,6 +22,7 @@ const MAX_MSG = 512 * 1024;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json', '.ico': 'image/x-icon', '.glb': 'model/gltf-binary' };
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || '/').split('?')[0]);
+  if (url === '/crazygames-build.zip') return sendBuildZip(res);
   if (url === '/health') { res.writeHead(200, { 'Content-Type': 'text/plain' }); return res.end('ok ' + clients.size + ' online, ' + rooms.size + ' rooms'); }
   const rel = url === '/' ? 'index.html' : url.replace(/^\/+/, '');
   const file = path.normalize(path.join(PUBLIC, rel));
@@ -174,5 +177,64 @@ server.on('upgrade', (req, socket) => {
 });
 // drop connections that stopped answering
 setInterval(() => { for (const c of clients.values()) { if (!c.ws.alive) { c.ws.close(); continue; } c.ws.alive = false; c.ws.ping(); } }, 25000);
+
+// ------------------------------------------------------------------ ship the 3D engine with the game (vendor/three)
+// Downloads three.js r160 once at start-up so the game doesn't depend on an outside CDN.
+const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.160.0/';
+const THREE_ROOTS = ['build/three.module.js', 'examples/jsm/postprocessing/EffectComposer.js', 'examples/jsm/postprocessing/RenderPass.js', 'examples/jsm/postprocessing/UnrealBloomPass.js',
+  'examples/jsm/postprocessing/OutputPass.js', 'examples/jsm/postprocessing/ShaderPass.js', 'examples/jsm/environments/RoomEnvironment.js', 'examples/jsm/loaders/GLTFLoader.js'];
+function fetchText(url, tries = 3) {
+  return new Promise((resolve, reject) => {
+    https.get(url, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) { res.resume(); return resolve(fetchText(new URL(res.headers.location, url).href, tries)); }
+      if (res.statusCode !== 200) { res.resume(); return reject(new Error(url + ' → ' + res.statusCode)); }
+      const chunks = []; res.on('data', c => chunks.push(c)); res.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    }).on('error', e => (tries > 1 ? setTimeout(() => fetchText(url, tries - 1).then(resolve, reject), 1000) : reject(e)));
+  });
+}
+async function ensureVendor() {
+  const final = path.join(PUBLIC, 'vendor', 'three'), dir = path.join(PUBLIC, 'vendor', '.three-download');
+  if (fs.existsSync(path.join(final, 'COMPLETE'))) return console.log('3D engine already in public/vendor/three');
+  fs.rmSync(dir, { recursive: true, force: true });
+  const queue = THREE_ROOTS.slice(), seen = new Set();
+  while (queue.length) {
+    const rel = queue.shift(); if (seen.has(rel)) continue; seen.add(rel);
+    const file = path.join(dir, rel);
+    let text;
+    if (fs.existsSync(file)) text = fs.readFileSync(file, 'utf8');
+    else { text = await fetchText(THREE_CDN + rel); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }
+    for (const m of text.matchAll(/(?:from|import)\s*['"](\.{1,2}\/[^'"]+)['"]/g)) queue.push(path.posix.normalize(path.posix.join(path.posix.dirname(rel), m[1])));
+  }
+  fs.writeFileSync(path.join(dir, 'COMPLETE'), 'three.js r160 · ' + seen.size + ' files\n');
+  fs.rmSync(final, { recursive: true, force: true }); fs.renameSync(dir, final); // only switch over once every file is here
+  console.log('3D engine ready: ' + seen.size + ' files in public/vendor/three');
+}
+ensureVendor().catch(e => console.log('Could not download the 3D engine (the game will use the CDN instead):', e.message));
+
+// ------------------------------------------------------------------ /crazygames-build.zip: everything in public/ as one zip to upload to CrazyGames
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = buf => { let c = 0xFFFFFFFF; for (let i = 0; i < buf.length; i++) c = CRC[(c ^ buf[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function listFiles(dir, base = '') { let out = []; for (const e of fs.readdirSync(dir, { withFileTypes: true })) { if (e.name.startsWith('.')) continue; const rel = base ? base + '/' + e.name : e.name; if (e.isDirectory()) out = out.concat(listFiles(path.join(dir, e.name), rel)); else out.push(rel); } return out; }
+const DOS_DATE = ((new Date().getFullYear() - 1980) << 9) | ((new Date().getMonth() + 1) << 5) | new Date().getDate();
+function sendBuildZip(res) {
+  const parts = [], central = []; let offset = 0;
+  for (const rel of listFiles(PUBLIC)) {
+    const data = fs.readFileSync(path.join(PUBLIC, rel)), name = Buffer.from(rel), crc = crc32(data);
+    const packed = /\.(mp3|png|jpg|glb)$/i.test(rel) ? null : zlib.deflateRawSync(data, { level: 9 });
+    const body = packed && packed.length < data.length ? packed : data, method = body === data ? 0 : 8;
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0, 6); h.writeUInt16LE(method, 8); h.writeUInt16LE(0, 10); h.writeUInt16LE(DOS_DATE, 12);
+    h.writeUInt32LE(crc, 14); h.writeUInt32LE(body.length, 18); h.writeUInt32LE(data.length, 22); h.writeUInt16LE(name.length, 26); h.writeUInt16LE(0, 28);
+    parts.push(h, name, body);
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0, 8); c.writeUInt16LE(method, 10); c.writeUInt16LE(0, 12); c.writeUInt16LE(DOS_DATE, 14);
+    c.writeUInt32LE(crc, 16); c.writeUInt32LE(body.length, 20); c.writeUInt32LE(data.length, 24); c.writeUInt16LE(name.length, 28); c.writeUInt32LE(offset, 42);
+    central.push(c, name);
+    offset += 30 + name.length + body.length;
+  }
+  const cd = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(central.length / 2, 8); end.writeUInt16LE(central.length / 2, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(offset, 16);
+  const zip = Buffer.concat([...parts, cd, end]);
+  res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': 'attachment; filename="wobble-party-crazygames.zip"', 'Content-Length': zip.length });
+  res.end(zip);
+}
 
 server.listen(PORT, () => console.log('Wobble Party server on port ' + PORT));

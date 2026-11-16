@@ -24,5 +24,10 @@ Quick Match and Play with Friends rooms over WebSocket. It has **no dependencies
 Replace `public/index.html` (and `public/music/`) with the new build and redeploy
 (push to GitHub, or run `railway up` again).
 
+## CrazyGames
+- The server downloads the 3D engine (three.js) into `public/vendor/` when it starts, so the game doesn't rely on an outside CDN.
+- Download the ready-to-upload build from `https://<your-domain>/crazygames-build.zip` and upload that zip in the CrazyGames Developer Portal.
+- The CrazyGames copy of the game connects to this Railway server for online play (`wss://wobbleparty.up.railway.app`).
+
 ## Run it on your own computer
 `node server.js` then open http://localhost:8080 (needs Node 18 or newer).
