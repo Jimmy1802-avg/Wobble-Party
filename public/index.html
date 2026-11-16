@@ -8,7 +8,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{--gold:#ffd23f;--ink:#14213d;--panel:rgba(20,33,61,.72)}
-  html,body{margin:0;height:100%;overflow:hidden;background:#7fbfff;font-family:Nunito,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;overflow:hidden;background:#7fbfff;font-family:Nunito,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+  .ov,.ov *,.drawer,.drawer *{touch-action:pan-x pan-y}
+  .onTouch{display:none} body.touch .onTouch{display:inline} body.touch .noTouch{display:none}
   #app canvas{display:block;outline:none}
   .lil{font-family:"Lilita One",Impact,sans-serif;letter-spacing:.5px}
   .ol{text-shadow:3px 3px 0 #14213d,-3px 3px 0 #14213d,3px -3px 0 #14213d,-3px -3px 0 #14213d,0 3px 0 #14213d,0 -3px 0 #14213d,3px 0 0 #14213d,-3px 0 0 #14213d,0 7px 0 #14213d,0 10px 18px rgba(0,0,0,.3)}
@@ -40,12 +42,33 @@
   #grabHint .gb{height:10px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:6px} #grabHint i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff8c42)}
   #lockHint{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);padding:6px 12px;font-weight:900;font-size:13px;display:none}
   /* touch controls */
-  #touch{display:none}
+  #touch{display:none;position:absolute;inset:0;pointer-events:none}
   body.touch #touch{display:block} body.touch #keys{display:none}
-  #joy{position:absolute;left:28px;bottom:28px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.4);pointer-events:auto}
-  #knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85)}
-  .tb{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.88);color:var(--ink);font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;pointer-events:auto;box-shadow:0 4px 0 rgba(0,0,0,.25)}
-  #tJump{right:24px;bottom:30px;width:84px;height:84px;background:var(--gold)} #tPush{right:118px;bottom:24px} #tDash{right:30px;bottom:126px} #tAbil{right:112px;bottom:112px;background:#b983ff;color:#fff} #tGrab{right:196px;bottom:30px} #tDive{right:118px;bottom:118px;background:#4ecdc4;color:#08343a}
+  .tc{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+  #joy{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1) 30%,rgba(255,255,255,.22));border:3px solid rgba(255,255,255,.5);box-shadow:0 0 0 6px rgba(0,0,0,.08)}
+  #joy.float{background:none;border-style:dashed;border-color:rgba(255,255,255,.28);box-shadow:none} #joy.float.act{background:radial-gradient(circle,rgba(255,255,255,.1) 30%,rgba(255,255,255,.22));border-style:solid;border-color:rgba(255,255,255,.5)}
+  #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(0,0,0,.22)}
+  .tb{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.9);color:var(--ink);font-weight:900;font-size:11px;letter-spacing:.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.25),inset 0 -4px 0 rgba(0,0,0,.08);overflow:hidden;line-height:1}
+  .tb i{font-style:normal;font-size:26px;margin-bottom:2px;position:relative;z-index:1} .tb span{position:relative;z-index:1}
+  .tb .cd{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(20,20,40,.55)}
+  .tb.dn{filter:brightness(.82);box-shadow:0 1px 0 rgba(0,0,0,.25)} .tb.dn i{transform:translateY(2px)}
+  #tJump{width:88px;height:88px;background:var(--gold)} #tJump i{font-size:32px} #tDive{background:#4ecdc4;color:#08343a} #tDash{background:#ff9f6b;color:#4a1a00} #tGrab{background:#c9a6ff;color:#2a0d57}
+  #tPause{width:46px;height:46px;border-radius:14px;background:rgba(0,0,0,.35);color:#fff;font-size:20px;box-shadow:none}
+  #tPause i{font-size:20px;margin:0}
+  /* touch layout editor */
+  body.tedit #hud{display:block!important;z-index:60;background:repeating-linear-gradient(45deg,rgba(20,30,70,.82) 0 22px,rgba(28,40,88,.82) 22px 44px)}
+  body.tedit #hud > :not(#touch):not(#tEdBar){display:none!important} body.tedit #touch{display:block}
+  body.tedit .tc{outline:3px dashed rgba(255,255,255,.55);outline-offset:4px;cursor:grab} body.tedit .tc.sel{outline:3px solid var(--gold)}
+  #tEdBar{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);pointer-events:auto;padding:8px 12px;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:94vw;font-weight:900;font-size:13px}
+  body.tedit #tEdBar{display:flex} #tEdBar input{width:110px;accent-color:var(--gold)} #tEdBar b{color:var(--gold);min-width:52px;display:inline-block}
+  #tEdBar button{font:inherit;border:0;border-radius:10px;padding:7px 12px;cursor:pointer;background:rgba(255,255,255,.18);color:#fff} #tEdBar button.go{background:var(--gold);color:var(--ink)}
+  #rotateOv{display:none;position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#ff6fa8,#7a5cff);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;padding:30px}
+  #rotateOv i{font-style:normal;font-size:70px;animation:rot 1.6s ease-in-out infinite;margin-bottom:14px} @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+  @media (orientation:portrait){body.touch.mob #rotateOv{display:flex}}
+  @media (max-height:500px) and (min-width:640px){body.touch #menu{zoom:.6} body.touch .scr{width:min(1060px,94%)} body.touch .mw{width:min(1060px,96%)} body.touch #scrHome{width:min(1200px,96%)} body.touch .lobR{width:330px} body.touch .lobBL{width:300px} body.touch .lobStage{transform:translate(-50%,-50%) scale(.9)} body.touch .nameCard{display:flex} body.touch .shopBody{flex-direction:row;align-items:flex-start} body.touch #mapGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))} body.touch .modes{grid-template-columns:1fr 1fr} body.touch .ttl{font-size:56px} body.touch .hdr{flex-wrap:nowrap} body.touch #chars{grid-template-columns:repeat(8,1fr)} body.touch .homeGrid{grid-template-columns:290px 1fr 290px} body.touch .gridPad{display:block} body.touch .rulebook{order:0;max-width:none;margin:30px 0 0} body.touch .bigBtns{order:0} body.touch .homeProf{order:0;max-width:none;margin:52px 0 0} body.touch .logo{font-size:96px}}
+  @media (max-height:500px) and (max-width:760px){body.touch #menu{zoom:.56}}
+  @media (max-height:500px){body.touch #tPause i{font-size:22px}}
+  @media (max-height:500px){body.touch .ov{zoom:.72} body.touch #top{transform:translateX(-50%) scale(.8);transform-origin:top center} body.touch #feed{transform:scale(.8);transform-origin:top right} body.touch #kosBox{transform:scale(.8);transform-origin:top left}}
   /* overlays */
   .ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:10}
   .ov.show{display:flex}
@@ -403,6 +426,7 @@
 </head>
 <body>
 <div id="app"></div>
+<div id="rotateOv"><i>📱</i>Turn your phone sideways<small style="font-size:14px;opacity:.85;margin-top:8px">Wobble Party plays in landscape</small></div>
 <div id="hud">
   <div id="kosBox" class="panel lil"><span id="kos">0 KOs</span></div>
   <div id="top" class="panel"><div id="phase">Get ready</div><div id="timer" class="lil">3</div><div id="alive">8 / 8 left</div><div id="teamBar"><b class="tn0">RED</b><span id="ts0">0%</span><div class="track"><i id="tf0"></i><i id="tf1"></i></div><span id="ts1">0%</span><b class="tn1">BLUE</b></div><div id="pips"></div></div>
@@ -420,9 +444,15 @@
     <div class="key panel" id="kGrab"><span class="k">E</span><div class="n">Grab</div><div class="cd"></div></div>
   </div>
   <div id="touch">
-    <div id="joy"><div id="knob"></div></div>
-    <div class="tb" id="tJump">JUMP</div><div class="tb" id="tPush">PUSH</div><div class="tb" id="tDash">DASH</div><div class="tb" id="tDive">DIVE</div><div class="tb" id="tGrab">GRAB</div>
+    <div class="tc" id="joy"><div id="knob"></div></div>
+    <div class="tc tb" id="tJump"><i>⤊</i><span>JUMP</span></div>
+    <div class="tc tb" id="tPush"><i>👊</i><span>PUSH</span><div class="cd"></div></div>
+    <div class="tc tb" id="tDash"><i>💨</i><span>DASH</span><div class="cd"></div></div>
+    <div class="tc tb" id="tDive"><i>🐬</i><span>DIVE</span><div class="cd"></div></div>
+    <div class="tc tb" id="tGrab"><i>🤲</i><span>GRAB</span><div class="cd"></div></div>
+    <div class="tc tb" id="tPause"><i>❚❚</i></div>
   </div>
+  <div id="tEdBar" class="panel"><span>Drag to move · tap to pick</span><span>Size of <b id="tEdName">JUMP</b></span><input type="range" id="tEdSize" min="0.6" max="1.6" step="0.05"><button id="tEdReset">Reset</button><button class="go" id="tEdDone">Save ✓</button></div>
 </div>
 
 <div id="menu" class="ov show">
@@ -562,12 +592,12 @@
 <div id="netOv" class="ov"><div class="box panel netBox" id="netBox"></div></div>
 <div id="settings" class="ov"><div class="box panel setBox">
   <div class="setHead"><div class="lil ol" style="font-size:42px">SETTINGS</div><button class="back lil" id="setClose">✕ CLOSE</button></div>
-  <div class="seg" id="setTabs"><button data-t="graphics" class="on">🖥️ Graphics</button><button data-t="vfx">✨ Effects (VFX)</button><button data-t="controls">🎮 Controls &amp; Keys</button><button data-t="music">🎵 Music &amp; Sound</button></div>
+  <div class="seg" id="setTabs"><button data-t="graphics" class="on">🖥️ Graphics</button><button data-t="vfx">✨ Effects (VFX)</button><button data-t="controls">🎮 Controls &amp; Keys</button><button data-t="music">🎵 Music &amp; Sound</button><button data-t="touch">📱 Touch</button></div>
   <div id="setBody"></div>
   <button class="link" id="setDefaults" style="display:inline-block">Reset graphics &amp; effects to default</button>
 </div></div>
 
-<div id="pause" class="ov"><div class="box panel"><div class="lil" style="font-size:44px">PAUSED</div><p style="font-weight:800">Click to resume</p><div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" id="pauseSettings">⚙️ Settings</button><button class="btn ghost" id="quitBtn">Quit to menu</button></div></div></div>
+<div id="pause" class="ov"><div class="box panel"><div class="lil" style="font-size:44px">PAUSED</div><p style="font-weight:800"><span class="noTouch">Click</span><span class="onTouch">Tap</span> to resume</p><div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" id="pauseSettings">⚙️ Settings</button><button class="btn ghost" id="quitBtn">Quit to menu</button></div></div></div>
 
 <div id="results" class="ov"><div class="box panel">
   <div id="resTitle" class="lil ol">VICTORY!</div>
@@ -3394,11 +3424,15 @@ const PRESETS = {
   medium: { res: 0.8, shadows: 'low', aa: false, bloom: true, grade: true, particles: 1, sparkles: true },
   high: { res: 1, shadows: 'high', aa: true, bloom: true, grade: true, particles: 1, sparkles: true },
 };
-const DEFAULT_SET = { v: 2, quality: 'high', ...PRESETS.high, confetti: true, fov: 62, fps: false, volume: 0.8, music: 0.4, musicOn: true, sens: 1, invertY: false, keys: { ...DEFAULT_KEYS } };
+const DEFAULT_SET = { v: 2, quality: 'high', ...PRESETS.high, confetti: true, fov: 62, fps: false, volume: 0.8, music: 0.4, musicOn: true, sens: 1, invertY: false, keys: { ...DEFAULT_KEYS },
+  touchMode: 'auto', touchSize: 1, touchOpacity: 0.85, joyMode: 'fixed', touchSens: 1, touchLayout: {} };
+const COARSE = (() => { try { return matchMedia('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !matchMedia('(any-pointer: fine)').matches); } catch (e) { return false; } })();
 function loadSettings() {
   let st = null;
   try { st = JSON.parse(localStorage.getItem('ca_settings') || 'null'); } catch (e) { st = null; }
   const out = { ...DEFAULT_SET, ...(st || {}) };
+  if (!st && COARSE) Object.assign(out, { quality: 'medium', ...PRESETS.medium }); // phones start on Medium for smooth frames
+  out.touchLayout = { ...((st && st.touchLayout) || {}) };
   if (!st || !st.v || st.v < 2) { out.music = 0.4; out.musicOn = true; out.v = 2; } // new music default: 40%
   out.keys = { ...DEFAULT_KEYS, ...((st && st.keys) || {}) };
   return out;
@@ -3430,6 +3464,7 @@ addEventListener('keyup', e => { input.keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in input.keys) input.keys[k] = false; input.rmb = false; });
 renderer.domElement.addEventListener('contextmenu', e => e.preventDefault());
 renderer.domElement.addEventListener('mousedown', e => {
+  if (performance.now() - lastTouchT < 900) return; // a finger tap also fakes a mouse click — the touch buttons handle those
   if (e.button === 2) { input.rmb = true; return; }
   if (e.button === 0) {
     // a click always (re)tries to grab the mouse: rounds that start on their own (countdowns, online) can't lock it without a click
@@ -3461,25 +3496,168 @@ document.addEventListener('pointerlockchange', () => {
 document.addEventListener('pointerlockerror', () => { input.lockFailed = true; });
 // "click to look around" hint whenever a round is running but the mouse isn't captured
 setInterval(() => { const h = $('lockHint'); if (h) h.classList.toggle('show', !isTouch && inRound() && !input.locked && !input.rmb); }, 150);
-// touch controls
-const isTouch = ('ontouchstart' in window) || (navigator && navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-if (isTouch) {
-  document.body.classList.add('touch');
-  const joy = $('joy'), knob = $('knob');
-  let jid = null, jx = 0, jy = 0, lookId = null, lx = 0, ly = 0;
-  joy.addEventListener('touchstart', e => { const t = e.changedTouches[0]; jid = t.identifier; const r = joy.getBoundingClientRect(); jx = r.left + r.width / 2; jy = r.top + r.height / 2; e.preventDefault(); }, { passive: false });
-  addEventListener('touchmove', e => {
-    for (const t of e.changedTouches) {
-      if (t.identifier === jid) { let dx = t.clientX - jx, dy = t.clientY - jy; const d = hyp(dx, dy), m = 50; if (d > m) { dx = dx / d * m; dy = dy / d * m; } knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; input.touch.x = dx / m; input.touch.z = -dy / m; }
-      if (t.identifier === lookId) { input.yaw -= (t.clientX - lx) * 0.006; input.pitch = clamp(input.pitch + (t.clientY - ly) * 0.004, 0.05, 1.25); lx = t.clientX; ly = t.clientY; }
-    }
-  }, { passive: false });
-  addEventListener('touchend', e => { for (const t of e.changedTouches) { if (t.identifier === jid) { jid = null; input.touch.x = input.touch.z = 0; knob.style.transform = ''; } if (t.identifier === lookId) lookId = null; } });
-  renderer.domElement.addEventListener('touchstart', e => { const t = e.changedTouches[0]; if (t.clientX > innerWidth * 0.4) { lookId = t.identifier; lx = t.clientX; ly = t.clientY; } }, { passive: true });
-  for (const [id, act] of [['tJump', 'jump'], ['tDash', 'dash'], ['tDive', 'dive'], ['tPush', null], ['tGrab', 'grab']]) {
-    $(id).addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); pressed[act ? SET.keys[act] : 'LMB'] = true; }, { passive: false });
+// ================================================================ touch controls (phones & tablets) + layout editor
+// default spots in px from a screen corner: x>0 from the left, x<0 from the right; y>0 from the top, y<0 from the bottom
+const T_DEF = { joy: [125, -118], tJump: [-84, -92], tDive: [-186, -60], tPush: [-190, -158], tDash: [-80, -200], tGrab: [-284, -60], tPause: [40, 96] };
+const T_BASE = { joy: 140, tJump: 88, tPause: 46 }; // everything else is 68px
+const T_NAME = { joy: 'MOVE STICK', tJump: 'JUMP', tDive: 'DIVE', tPush: 'PUSH', tDash: 'DASH', tGrab: 'GRAB', tPause: 'PAUSE' };
+var TOUCH_READY = false;
+let isTouch = false, touchSeen = false;
+const TED = { on: false, sel: 'tJump', drag: null, back: false };
+function cgDevice() { try { const s = window.CrazyGames && CrazyGames.SDK && CrazyGames.SDK.user && CrazyGames.SDK.user.systemInfo; return (s && s.device && s.device.type) || null; } catch (e) { return null; } }
+function touchWanted() {
+  if (SET.touchMode === 'on') return true;
+  if (SET.touchMode === 'off') return false;
+  const d = cgDevice(); if (d === 'mobile' || d === 'tablet') return true; if (d === 'desktop' && !touchSeen) return false;
+  return COARSE || touchSeen;
+}
+function applyTouchMode() {
+  const was = isTouch;
+  isTouch = touchWanted() || TED.on;
+  const b = document.body;
+  b.classList.toggle('touch', isTouch);
+  b.classList.toggle('float', SET.joyMode === 'float');
+  let small = false; try { small = Math.min(screen.width, screen.height) < 600; } catch (e) { /* no screen info */ }
+  b.classList.toggle('mob', isTouch && (COARSE || cgDevice() === 'mobile') && small);
+  $('joy').classList.toggle('float', SET.joyMode === 'float');
+  if (isTouch && document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) { /* ignore */ } }
+  layoutTouch();
+  if (was !== isTouch && TOUCH_READY) refreshKeyLabels();
+}
+function tSpot(id) {
+  const L = SET.touchLayout[id], W = innerWidth, H = innerHeight, k = id === 'tPause' ? 1 : SET.touchSize;
+  if (L && L.x != null) return { x: L.x * W, y: L.y * H, s: L.s || 1 };
+  const [dx, dy] = T_DEF[id];
+  return { x: dx >= 0 ? dx * k : W + dx * k, y: dy >= 0 ? dy : H + dy * k, s: (L && L.s) || 1 };
+}
+function placeT(el, x, y) { el._x = x; el._y = y; el.style.transform = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) scale(' + el._sc + ')'; }
+function layoutTouch() {
+  if (!isTouch) return;
+  $('touch').style.opacity = TED.on ? 1 : SET.touchOpacity;
+  for (const id in T_DEF) {
+    const el = $(id), p = tSpot(id);
+    el._sc = p.s * (id === 'tPause' ? 1 : SET.touchSize);
+    const half = (T_BASE[id] || 68) * el._sc / 2 + 4;
+    const x = clamp(p.x, half, Math.max(half, innerWidth - half)), y = clamp(p.y, half, Math.max(half, innerHeight - half));
+    if (id === 'joy') { el._hx = x; el._hy = y; if (jid !== null && SET.joyMode === 'float') continue; }
+    placeT(el, x, y);
   }
 }
+function goFull() {
+  try {
+    if (window.top !== window || document.fullscreenElement || document.webkitFullscreenElement) return; // CrazyGames runs us in a frame and handles fullscreen itself
+    const d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (f) { const r = f.call(d, { navigationUI: 'hide' }); if (r && r.catch) r.catch(() => {}); }
+    if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+  } catch (e) { /* not allowed here */ }
+}
+const vib = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* no haptics */ } };
+// --- stick + camera swipe
+let jid = null, jx = 0, jy = 0, lookId = null, lx = 0, ly = 0;
+const joyEl = $('joy'), knob = $('knob');
+function joyStart(t) {
+  jid = t.identifier;
+  if (SET.joyMode === 'float') { jx = t.clientX; jy = t.clientY; placeT(joyEl, jx, jy); } else { jx = joyEl._x; jy = joyEl._y; }
+  joyEl.classList.add('act'); joyMove(t);
+}
+function joyMove(t) {
+  let dx = t.clientX - jx, dy = t.clientY - jy; const m = 54 * (joyEl._sc || 1), d = hyp(dx, dy);
+  if (d > m) { dx = dx / d * m; dy = dy / d * m; }
+  knob.style.transform = 'translate(' + dx / (joyEl._sc || 1) + 'px,' + dy / (joyEl._sc || 1) + 'px)';
+  const n = Math.min(1, hyp(dx, dy) / m), dead = 0.12, g = n < dead ? 0 : (n - dead) / (1 - dead) / Math.max(n, 1e-6);
+  input.touch.x = dx / m * g; input.touch.z = -dy / m * g;
+}
+function joyEnd() { jid = null; input.touch.x = input.touch.z = 0; knob.style.transform = ''; joyEl.classList.remove('act'); if (SET.joyMode === 'float') placeT(joyEl, joyEl._hx, joyEl._hy); }
+var lastTouchT = -1e9;
+addEventListener('touchstart', () => { lastTouchT = performance.now(); if (!touchSeen) { touchSeen = true; if (SET.touchMode === 'auto' && !isTouch) applyTouchMode(); } }, { passive: true, capture: true });
+joyEl.addEventListener('touchstart', e => { e.preventDefault(); if (!isTouch || TED.on || jid !== null) return; joyStart(e.changedTouches[0]); }, { passive: false });
+renderer.domElement.addEventListener('touchstart', e => {
+  if (!isTouch || TED.on) return;
+  for (const t of e.changedTouches) {
+    if (SET.joyMode === 'float' && jid === null && t.clientX < innerWidth * 0.42 && t.clientY > innerHeight * 0.25) joyStart(t);
+    else if (lookId === null) { lookId = t.identifier; lx = t.clientX; ly = t.clientY; }
+  }
+}, { passive: true });
+addEventListener('touchmove', e => {
+  if (!isTouch) return;
+  for (const t of e.changedTouches) {
+    if (t.identifier === jid) joyMove(t);
+    else if (t.identifier === lookId) {
+      const s = SET.touchSens || 1;
+      input.yaw -= (t.clientX - lx) * 0.0065 * s;
+      input.pitch = clamp(input.pitch + (t.clientY - ly) * 0.0045 * s * (SET.invertY ? -1 : 1), 0.05, 1.25);
+      lx = t.clientX; ly = t.clientY;
+    }
+  }
+}, { passive: true });
+const touchUp = e => { for (const t of e.changedTouches) { if (t.identifier === jid) joyEnd(); if (t.identifier === lookId) lookId = null; } };
+addEventListener('touchend', touchUp); addEventListener('touchcancel', touchUp);
+// --- action buttons (press = one tap, hold also counts as held key)
+for (const [id, act] of [['tJump', 'jump'], ['tDash', 'dash'], ['tDive', 'dive'], ['tPush', 'push'], ['tGrab', 'grab']]) {
+  const el = $(id), code = () => (act === 'push' ? 'LMB' : SET.keys[act]);
+  el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); if (!isTouch || TED.on) return; pressed[code()] = true; input.keys[code()] = true; el.classList.add('dn'); vib(8); }, { passive: false });
+  const up = e => { e.preventDefault(); input.keys[code()] = false; el.classList.remove('dn'); };
+  el.addEventListener('touchend', up, { passive: false }); el.addEventListener('touchcancel', up, { passive: false });
+}
+const tPause = $('tPause');
+tPause.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); if (TED.on) return; if (playing() && !paused) setPaused(true); }, { passive: false });
+tPause.addEventListener('click', e => { if (!TED.on && playing() && !paused) setPaused(true); });
+// --- touch cooldown rings + labels (called from updateHUD)
+function tcd(id, cd, total, label) {
+  const el = $(id); el.querySelector('.cd').style.height = (cd > 0 ? Math.min(1, cd / total) * 100 : 0) + '%';
+  if (label && el._lab !== label) { el._lab = label; el.querySelector('span').textContent = label; }
+}
+// --- layout editor: drag to move, slider to resize, works with fingers or a mouse
+function tedL(id) {
+  const el = $(id);
+  if (!SET.touchLayout[id] || SET.touchLayout[id].x == null) SET.touchLayout[id] = { x: el._x / innerWidth, y: el._y / innerHeight, s: (SET.touchLayout[id] && SET.touchLayout[id].s) || 1 };
+  return SET.touchLayout[id];
+}
+function tedSelect(id) {
+  TED.sel = id;
+  for (const k in T_DEF) $(k).classList.toggle('sel', k === id);
+  $('tEdName').textContent = T_NAME[id];
+  $('tEdSize').value = (SET.touchLayout[id] && SET.touchLayout[id].s) || 1;
+}
+function openTouchEditor() {
+  TED.on = true; TED.back = $('settings').classList.contains('show');
+  $('settings').classList.remove('show');
+  if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) { /* ignore */ } }
+  if (jid !== null) joyEnd();
+  document.body.classList.add('tedit');
+  applyTouchMode(); tedSelect(TED.sel);
+}
+function closeTouchEditor() {
+  TED.on = false; TED.drag = null;
+  document.body.classList.remove('tedit');
+  for (const k in T_DEF) $(k).classList.remove('sel');
+  saveSettings(); applyTouchMode();
+  if (TED.back) { $('settings').classList.add('show'); renderSettings(); }
+  toast('Layout saved');
+}
+for (const id in T_DEF) {
+  const el = $(id);
+  el.addEventListener('pointerdown', e => {
+    if (!TED.on) return; e.preventDefault(); e.stopPropagation();
+    tedSelect(id); TED.drag = { id, pid: e.pointerId, ox: e.clientX - el._x, oy: e.clientY - el._y };
+    try { el.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!TED.on || !TED.drag || TED.drag.id !== id || TED.drag.pid !== e.pointerId) return;
+    const L = tedL(id); L.x = clamp((e.clientX - TED.drag.ox) / innerWidth, 0, 1); L.y = clamp((e.clientY - TED.drag.oy) / innerHeight, 0, 1);
+    layoutTouch();
+  });
+  const drop = () => { if (TED.drag && TED.drag.id === id) TED.drag = null; };
+  el.addEventListener('pointerup', drop); el.addEventListener('pointercancel', drop);
+}
+$('tEdSize').addEventListener('input', () => { tedL(TED.sel).s = +$('tEdSize').value; layoutTouch(); });
+$('tEdReset').addEventListener('click', () => { SET.touchLayout = {}; layoutTouch(); tedSelect(TED.sel); sfx('beep'); });
+$('tEdDone').addEventListener('click', () => { sfx('beep'); closeTouchEditor(); });
+addEventListener('keydown', e => { if (TED.on && e.code === 'Escape') { e.stopPropagation(); closeTouchEditor(); } }, true);
+addEventListener('resize', () => setTimeout(layoutTouch, 60));
+addEventListener('orientationchange', () => setTimeout(layoutTouch, 250));
+TOUCH_READY = true;
+applyTouchMode();
 function applyPlayerInput() {
   const p = S.player, k = input.keys, I = p.in;
   if (p.respawnAt) { for (const key in pressed) delete pressed[key]; I.mx = I.mz = 0; return; }
@@ -3583,6 +3761,10 @@ function updateHUD(dt) {
   $('teamBar').style.display = M && M.kind === 'team' ? 'flex' : 'none';
   const html = S.players.map(o => '<span class="pip' + (o.out && !o.finished ? ' out' : '') + (o.finished ? ' fin' : '') + (o.isPlayer ? ' me' : '') + '" style="background:#' + o.ch.color.toString(16).padStart(6, '0') + (o.team !== undefined ? ';border-color:#' + TEAM_COL[o.team].toString(16).padStart(6, '0') : '') + '" title="' + o.name + '"></span>').join('');
   if (html !== lastHUD) { $('pips').innerHTML = html; lastHUD = html; }
+  if (isTouch) {
+    tcd('tDash', p.dashCd, CFG.DASH_CD); tcd('tDive', p.diveCd, CFG.DIVE_CD); tcd('tGrab', p.grabbing ? 0 : p.grabCd, CFG.GRAB_CD);
+    tcd('tPush', p.grabbing ? 0 : p.pushCd, CFG.PUSH_CD, p.grabbing ? 'THROW' : p.superPush ? 'SUPER' : 'PUSH');
+  }
   slot('kDash', p.dashCd, CFG.DASH_CD);
   slot('kDive', p.diveCd, CFG.DIVE_CD);
   slot('kPush', p.pushCd, CFG.PUSH_CD, p.superPush ? 'SUPER PUSH' : 'Push');
@@ -3596,7 +3778,7 @@ function updateHUD(dt) {
   else gh.style.display = 'none';
   if (annT > 0 && (annT -= dt) <= 0) $('ann').classList.remove('show');
   $('spec').style.display = p.out && S.phase !== 'over' ? 'block' : 'none';
-  if (p.out && camTarget) $('spec').textContent = 'Spectating ' + camTarget.name + ' · click or Space to switch';
+  if (p.out && camTarget) $('spec').textContent = 'Spectating ' + camTarget.name + (isTouch ? ' · tap JUMP to switch' : ' · click or Space to switch');
   $('lockHint').style.display = playing() && !input.locked && !isTouch ? 'block' : 'none';
   $('lockHint').textContent = input.lockFailed ? 'Hold the right mouse button and drag to turn the camera' : 'Click the game to control the camera';
 }
@@ -4071,6 +4253,7 @@ function startMatch(o = {}) {
   for (const id of ['menu', 'results', 'pause']) $(id).classList.remove('show');
   $('hud').style.display = 'block'; paused = false;
   requestLock();
+  if (isTouch) { goFull(); layoutTouch(); }
 }
 // between show rounds: no button, the next round counts down by itself
 let advTimers = [];
@@ -4192,6 +4375,7 @@ function applySettings() {
   sparkles.visible = SET.sparkles;
   camera.fov = SET.fov; camera.updateProjectionMatrix();
   $('fps').style.display = SET.fps ? 'block' : 'none';
+  if (TOUCH_READY) applyTouchMode();
   refreshKeyLabels();
 }
 function refreshKeyLabels() {
@@ -4201,7 +4385,11 @@ function refreshKeyLabels() {
   set('kJump', keyLabel(K.jump) + ' ×2'); set('kDash', keyLabel(K.dash)); set('kDive', keyLabel(K.dive)); set('kPush', 'CLICK / ' + keyLabel(K.push)); set('kGrab', keyLabel(K.grab));
   // the rulebook on the home screen always shows your current keys
   const rb = $('rbKeys');
-  if (rb) rb.innerHTML = [
+  if (rb && isTouch) rb.innerHTML = [
+    ['🏃 Move', 'LEFT STICK'], ['👆 Look around', 'SWIPE'], ['🦘 Jump · double jump', 'JUMP ×2'], ['🐬 Dive', 'DIVE'],
+    ['💨 Dash', 'DASH'], ['👊 Push', 'PUSH'], ['🤲 Grab & throw', 'GRAB → PUSH'], ['⏸️ Pause', '❚❚'],
+  ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
+  else if (rb) rb.innerHTML = [
     ['🏃 Move', [K.forward, K.left, K.back, K.right].map(keyLabel).join(' ')], ['🖱️ Look around', 'MOUSE'], ['🦘 Jump · double jump', keyLabel(K.jump) + ' ×2'], ['🐬 Dive', keyLabel(K.dive)],
     ['💨 Dash', keyLabel(K.dash)], ['👊 Push', 'CLICK'], ['🤲 Grab & throw', keyLabel(K.grab)], ['🔇 Sound on/off', keyLabel(K.mute)], ['⏸️ Pause', 'ESC'],
   ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
@@ -4235,6 +4423,14 @@ const SET_UI = {
     ['volume', 'Sound effects volume', 'range', [0, 1, 0.05, v => Math.round(v * 100) + '%']],
     ['__now'],
   ],
+  touch: [
+    ['touchMode', 'Touch controls', 'seg', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']]],
+    ['joyMode', 'Move stick', 'seg', [['fixed', 'Fixed'], ['float', 'Floating']]],
+    ['touchSize', 'Button size', 'range', [0.7, 1.4, 0.05, v => Math.round(v * 100) + '%']],
+    ['touchOpacity', 'Button opacity', 'range', [0.3, 1, 0.05, v => Math.round(v * 100) + '%']],
+    ['touchSens', 'Camera swipe speed', 'range', [0.4, 2.5, 0.05, v => v.toFixed(2) + '×']],
+    ['__tedit'],
+  ],
 };
 const PRESET_KEYS = ['res', 'shadows', 'aa', 'bloom', 'grade', 'particles', 'sparkles'];
 function setValue(key, val) {
@@ -4249,6 +4445,11 @@ function renderSettings() {
     if (key === '__now') {
       return '<div class="sRow head"><b>Now playing</b></div><div class="nowPlay"><span class="eqBars"><i></i><i></i><i></i><i></i></span><div><b>' + (MUSIC_NAMES[MUSIC.cur] || '—') + '</b><small>' + (MUSIC.cur === 'menu' ? 'Menus & lobby' : MUSIC.cur === 'race' ? 'Race maps' : MUSIC.cur === 'final' ? 'Final Arena' : 'Survival, elimination & team maps') + (MUSIC.pending ? ' · click anywhere to start the sound' : '') + '</small></div></div>' +
         '<div class="sNote">Music fades smoothly between the menus and each round. Press ' + keyLabel(SET.keys.mute) + ' in a match to mute everything.</div>';
+    }
+    if (key === '__tedit') {
+      return '<div class="sRow head"><b>Button layout</b><button class="sBtn" data-tedit>✏️ Edit layout</button></div>' +
+        '<div class="sNote">Drag every button where your thumbs like it and change its size. ' + (isTouch ? 'Touch controls are <b>ON</b> on this device.' : 'Touch controls are off on this device — pick <b>On</b> above to use them.') +
+        ' Floating stick: touch anywhere on the left side and the stick appears under your thumb.</div>';
     }
     if (key === '__keys') {
       return '<div class="sRow head"><b>Key bindings</b><button class="sBtn" data-reset>Reset keys</button></div>' + KEY_ACTIONS.map(([a, nm]) =>
@@ -4274,6 +4475,8 @@ function renderSettings() {
   $('setBody').querySelectorAll('[data-bind]').forEach(b => b.addEventListener('click', () => { rebinding = b.dataset.bind; renderSettings(); }));
   const rs = $('setBody').querySelector('[data-reset]');
   if (rs) rs.addEventListener('click', () => { SET.keys = { ...DEFAULT_KEYS }; saveSettings(); applySettings(); renderSettings(); toast('Keys reset'); });
+  const te = $('setBody').querySelector('[data-tedit]');
+  if (te) te.addEventListener('click', () => { sfx('beep'); openTouchEditor(); });
 }
 addEventListener('keydown', e => {
   if (!rebinding) return;
@@ -4299,7 +4502,10 @@ document.querySelectorAll('#setTabs button').forEach(b => b.addEventListener('cl
 $('setClose').addEventListener('click', closeSettings);
 $('goSettings').addEventListener('click', () => openSettings('menu'));
 $('pauseSettings').addEventListener('click', e => { e.stopPropagation(); openSettings('pause'); });
-$('setDefaults').addEventListener('click', () => { const keys = SET.keys; Object.assign(SET, DEFAULT_SET, { keys }); saveSettings(); applySettings(); renderSettings(); toast('Graphics & effects reset'); });
+$('setDefaults').addEventListener('click', () => {
+  const keep = { keys: SET.keys };
+  for (const k of ['touchMode', 'touchSize', 'touchOpacity', 'joyMode', 'touchSens', 'touchLayout']) keep[k] = SET[k];
+  Object.assign(SET, DEFAULT_SET, keep); saveSettings(); applySettings(); renderSettings(); toast('Graphics & effects reset'); });
 applySettings();
 preloadMusic(); playMusic('menu');
 
@@ -4518,7 +4724,7 @@ $('lobShield').addEventListener('click', openRoad);
 $('lvlPill').addEventListener('click', openRoad);
 $('lobCard').addEventListener('click', openProfile);
 
-window.__ca = { setName, nameProblem, grantLevels, levelInfo, NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
+window.__ca = { openTouchEditor, closeTouchEditor, layoutTouch, TED, setName, nameProblem, grantLevels, levelInfo, NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
 requestAnimationFrame(frame);
 
 </script>
