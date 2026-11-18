@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%89%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Wobble Party</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -438,17 +439,17 @@
   @media (max-width:860px){#chars{grid-template-columns:repeat(4,1fr)}.logo{font-size:64px}#feed{width:220px}#ann{font-size:52px}}
   /* ---- phones: compact in-game UI so the game itself stays visible ---- */
   @media (max-height:500px){
-    body.touch #top{transform:translateX(-50%) scale(.64);transform-origin:top center;top:4px}
-    body.touch #kosBox{transform:scale(.66);transform-origin:top left;left:8px;top:6px}
-    body.touch #feed{transform:scale(.62);transform-origin:top right;right:6px;top:6px}
-    body.touch #ann{font-size:40px;top:26%} body.touch #ann small{font-size:12px;margin-top:2px}
+    body.touch #top{transform:translateX(-50%) scale(.54);transform-origin:top center;top:3px;opacity:.92}
+    body.touch #kosBox{transform:scale(.56);transform-origin:top left;left:8px;top:6px;opacity:.9}
+    body.touch #feed{transform:scale(.55);transform-origin:top right;right:6px;top:6px}
+    body.touch #ann{font-size:34px;top:22%} body.touch #ann small{font-size:12px;margin-top:2px}
     body.touch #toast{font-size:13px;padding:6px 12px;border-width:2px;border-radius:12px;bottom:auto;top:62px;max-width:62vw;white-space:normal;text-align:center}
     body.touch #grabHint{font-size:16px;padding:6px 12px;top:58%}
     body.touch #spec{font-size:12px;bottom:auto;top:52px;padding:5px 10px}
     body.touch #tip{top:auto;bottom:8px;font-size:12px;padding:6px 12px;max-width:44vw}
     body.touch #results{zoom:.56} body.touch #pause{zoom:.62}
   }
-  @media (max-height:420px){ body.touch #results{zoom:.5} body.touch #top{transform:translateX(-50%) scale(.58)} }
+  @media (max-height:420px){ body.touch #results{zoom:.5} body.touch #top{transform:translateX(-50%) scale(.5)} }
 </style>
 <script>
 // 3D engine: use the copy shipped with the game (vendor/) when it's there, otherwise the public CDN
@@ -731,7 +732,7 @@ const CG = { ok: false, sdk: null, playing: false, loaded: false };
     if (sdk.environment !== 'crazygames' && sdk.environment !== 'local') return;
     CG.sdk = sdk; CG.ok = true;
     if (typeof TOUCH_READY !== 'undefined' && TOUCH_READY) applyTouchMode();
-    if (!CG.loaded) sdk.game.loadingStart(); else sdk.game.loadingStop();
+    if (!CG.loaded) sdk.game.loadingStart(); // (if the game already finished loading, there is nothing to report)
   } catch (e) { /* blocked or unavailable: the game works the same without it */ }
 })();
 function cgCall(fn) { if (!CG.ok) return; try { fn(CG.sdk); } catch (e) { /* ignore */ } }
@@ -2563,14 +2564,14 @@ const CANE_TEX = (() => { // red/white candy-cane spiral for posts
 })();
 function arch(group, z, y, half, text, bg, fg, x = 0) {
   const g = new THREE.Group(); g.position.set(x, y, z); group.add(g);
-  const pm = new THREE.MeshStandardMaterial({ map: CANE_TEX, roughness: 0.35 });
+  const pm = new THREE.MeshStandardMaterial({ map: CANE_TEX, roughness: 0.35 }), bm = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.3, metalness: 0.4 });
   const H = 7.4, bh = (half * 2 - 0.6) / 4; // tall arch: the banner sits well above everyone's heads
-  for (const s of [-1, 1]) { const post = mesh(new THREE.CylinderGeometry(0.26, 0.3, H, 16), pm); post.position.set(s * half, H / 2, 0); g.add(post); const ball = mesh(new THREE.SphereGeometry(0.45, 14, 10), mat(0xffd23f, { rough: 0.3, metal: 0.4 })); ball.position.set(s * half, H + 0.2, 0); g.add(ball); }
+  for (const s of [-1, 1]) { const post = mesh(new THREE.CylinderGeometry(0.26, 0.3, H, 16), pm); post.position.set(s * half, H / 2, 0); g.add(post); const ball = mesh(new THREE.SphereGeometry(0.45, 14, 10), bm); ball.position.set(s * half, H + 0.2, 0); g.add(ball); }
   // the plane faces +z by default; turn it to face the players running toward it so the text isn't mirrored
   const banner = mesh(new THREE.PlaneGeometry(half * 2 - 0.6, bh), archSprite(text, bg, fg), false, false); banner.position.set(0, H - bh / 2 - 0.2, 0); banner.rotation.y = Math.PI; g.add(banner);
   // fades out when it sits between the camera and your bean (see syncCourse)
-  for (const m of [pm, banner.material]) { m.transparent = true; m.opacity = 1; }
-  g.userData.arch = { x, y, z, half, top: y + H, bottom: y + H - bh - 0.4, mats: [pm, banner.material], o: 1 };
+  for (const m of [pm, bm, banner.material]) { m.transparent = true; m.opacity = 1; }
+  g.userData.arch = { x, y, z, half, top: y + H, bottom: y + H - bh - 0.4, mats: [pm, bm, banner.material], o: 1 };
 }
 function stripeDisc(c) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 256; const g = cv.getContext('2d'); g.fillStyle = '#' + lighten(c, 0.2).toString(16).padStart(6, '0'); g.fillRect(0, 0, 256, 256); g.fillStyle = 'rgba(255,255,255,.55)'; for (let k = 0; k < 8; k++) { g.beginPath(); g.moveTo(128, 128); g.arc(128, 128, 128, k * Math.PI / 4, k * Math.PI / 4 + Math.PI / 8); g.fill(); } const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }
 function blobTex(base, dots, n, rep) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, 256, 256); for (let i = 0; i < n; i++) { g.fillStyle = pick(dots); g.globalAlpha = rand(0.3, 0.8); g.beginPath(); g.arc(rand(0, 256), rand(0, 256), rand(6, 26), 0, TAU); g.fill(); } g.globalAlpha = 1; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); return t; }
@@ -2808,11 +2809,14 @@ function buildMapVisuals(MP) {
       const cross = mesh(new THREE.CylinderGeometry(0.3, 0.3, half * 2 + 0.6, 12), fm); cross.rotation.x = Math.PI / 2; cross.position.y = 0.3; g.add(cross);
     }
     const swing = new THREE.Group(); g.add(swing);
-    const rod = mesh(new THREE.CylinderGeometry(0.16, 0.16, h.len, 10), mat(0xdddddd, { metal: 0.7, rough: 0.3 })); rod.position.y = -h.len / 2; swing.add(rod);
+    const rodM = new THREE.MeshStandardMaterial({ color: 0xdddddd, metalness: 0.7, roughness: 0.3 }), capM = new THREE.MeshStandardMaterial({ color: 0xffd23f, roughness: 0.3, metalness: 0.4 });
+    const rod = mesh(new THREE.CylinderGeometry(0.16, 0.16, h.len, 10), rodM); rod.position.y = -h.len / 2; swing.add(rod);
     const ht = stripeTex.clone(); ht.repeat.set(2, 1); ht.needsUpdate = true;
-    const head = mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.4, 24), new THREE.MeshStandardMaterial({ map: ht, roughness: 0.35 })); head.rotation.z = Math.PI / 2; head.position.y = -h.len; swing.add(head);
-    for (const sd of [-1, 1]) { const cap = mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.2, 24), mat(0xffd23f, { rough: 0.3, metal: 0.4 })); cap.rotation.z = Math.PI / 2; cap.position.set(sd * 1.25, -h.len, 0); swing.add(cap); }
-    CV.hammers.push({ h, swing });
+    const headM = new THREE.MeshStandardMaterial({ map: ht, roughness: 0.35 });
+    const head = mesh(new THREE.CylinderGeometry(1.05, 1.05, 2.4, 24), headM); head.rotation.z = Math.PI / 2; head.position.y = -h.len; swing.add(head);
+    for (const sd of [-1, 1]) { const cap = mesh(new THREE.CylinderGeometry(1.12, 1.12, 0.2, 24), capM); cap.rotation.z = Math.PI / 2; cap.position.set(sd * 1.25, -h.len, 0); swing.add(cap); }
+    for (const m of [rodM, capM, headM]) { m.transparent = true; m.opacity = 1; }
+    CV.hammers.push({ h, swing, head, mats: [rodM, capM, headM], o: 1 }); // the head fades if it swings right through the camera
   }
   // bounce pads / trampolines
   for (const pd of MP.pads) {
@@ -3028,7 +3032,7 @@ function buildMapVisuals(MP) {
       const st = MP.surfaces.find(q => q.start), fin = MP.surfaces.find(q => q.finish);
       for (const [q, w] of [[st, 7], [fin, 9]]) if (q) {
         const zc = (q.z0 + q.z1) / 2, wid = Math.min(w, q.z1 - q.z0 + 2);
-        if (MP.theme !== 'jungle' || q === fin) { stands(G, CV, q.x0 - 2.2, q.y - 1.8, zc, Math.PI / 2, wid, 4, tone); stands(G, CV, q.x1 + 2.2, q.y - 1.8, zc, -Math.PI / 2, wid, 4, tone); }
+        if (MP.theme !== 'jungle' || q === fin) { const off = q === st ? 6.5 : 2.2, dy = q === st ? 3.2 : 1.8; stands(G, CV, q.x0 - off, q.y - dy, zc, Math.PI / 2, wid, 4, tone); stands(G, CV, q.x1 + off, q.y - dy, zc, -Math.PI / 2, wid, 4, tone); } // start crowds sit further out so they never fill the view
       }
       if (fin) { const zc = (fin.z0 + fin.z1) / 2; bunting(G, fin.x0 - 1, fin.y + 6, zc - 4, fin.x1 + 1, fin.y + 6, zc - 4); bunting(G, fin.x0 - 1, fin.y + 6, zc + 3, fin.x1 + 1, fin.y + 6, zc + 3); }
     } else if (MP.id !== 'lava') {
@@ -3067,7 +3071,12 @@ function syncCourse(dt, t) {
     const k = o.shown ? Math.min(1, (S.T - o.shown) * 3) : 1; o.arm.scale.setScalar(0.2 + 0.8 * k);
     o.arm.rotation.y = -o.b.a;
   }
-  for (const o of CV.hammers) o.swing.rotation.z = o.h.phi || 0;
+  for (const o of CV.hammers) {
+    o.swing.rotation.z = o.h.phi || 0;
+    const near = !!o.head.getWorldPosition && o.head.getWorldPosition(hamV).distanceTo(camera.position) < 3.6;
+    o.o += ((near ? 0.2 : 1) - o.o) * Math.min(1, dt * 12);
+    if (Math.abs(o.mats[0].opacity - o.o) > 0.004) for (const m of o.mats) { m.opacity = o.o; m.depthWrite = o.o > 0.95; }
+  }
   for (const o of CV.pads) { const k = o.pd.squash; o.top.scale.y = 1 - k * 0.6; o.top.position.y = 0.12 - k * 0.07; }
   for (const o of CV.movers) o.g.position.set(o.s.cx ?? o.s.bx, o.s.y ?? o.s.by, o.s.cz ?? o.s.bz);
   for (const o of CV.spins) o.g.rotation.y = -o.s.a;
@@ -3519,10 +3528,10 @@ function animateBlob(b, dt, t) {
   b.crown.rotation.y = t * 1.5;
   // name tags: "YOU" arrow only around the start; other names fade with distance so the screen stays clean
   if (p.out || S.phase === 'over') b.tag.visible = false;
-  else if (p.isPlayer) b.tag.visible = S.phase === 'countdown' || (S.goAt && performance.now() - S.goAt < 4500);
+  else if (p.isPlayer) b.tag.visible = !window.__noTags && (S.phase === 'countdown' || (S.goAt && performance.now() - S.goAt < 4500));
   else {
     const cpz = camera.position, d = Math.hypot(cpz.x - p.x, cpz.y - p.y - 1, cpz.z - p.z) || 10, o = Math.min(1, (d - 6) / 2.5, (26 - d) / 6); // no names on beans right next to you (crowded starts)
-    b.tag.visible = o > 0.02; b.tag.material.opacity = Math.max(0, o);
+    b.tag.visible = o > 0.02 && S.phase !== 'countdown' && !window.__noTags; b.tag.material.opacity = Math.max(0, o); // only your own tag on the start line
   }
 }
 function raceLeader() { let best = null; for (const p of S.players) if (!p.out && (!best || runProgress(p) > runProgress(best))) best = p; return best; }
@@ -3739,7 +3748,7 @@ const PRESETS = {
   high: { res: 1, shadows: 'high', aa: true, bloom: true, grade: true, particles: 1, sparkles: true },
 };
 const DEFAULT_SET = { v: 2, quality: 'high', ...PRESETS.high, confetti: true, fov: 62, fps: false, volume: 0.8, music: 0.4, musicOn: true, shake: true, sens: 1, invertY: false, keys: { ...DEFAULT_KEYS },
-  touchMode: 'auto', touchSize: 1, touchOpacity: 0.85, joyMode: 'fixed', touchSens: 1, touchLayout: {} };
+  touchMode: 'auto', touchSize: 1, touchOpacity: 0.78, joyMode: 'fixed', touchSens: 1, touchCam: 'close', touchLayout: {} };
 const COARSE = (() => { try { return matchMedia('(pointer: coarse)').matches || (('ontouchstart' in window || navigator.maxTouchPoints > 0) && !matchMedia('(any-pointer: fine)').matches); } catch (e) { return false; } })();
 function loadSettings() {
   let st = null;
@@ -3841,7 +3850,7 @@ function applyTouchMode() {
   if (was !== isTouch && TOUCH_READY) refreshKeyLabels();
 }
 // buttons shrink a little on short phone screens so they don't cover the game (the size slider still works on top)
-const touchFit = () => Math.max(0.68, Math.min(1.05, innerHeight / 470));
+const touchFit = () => Math.max(0.62, Math.min(1.0, innerHeight / 500));
 function tSpot(id) {
   const L = SET.touchLayout[id], W = innerWidth, H = innerHeight, k = (id === 'tPause' || id === 'tEmote' ? 0.85 : SET.touchSize) * touchFit();
   if (L && L.x != null) return { x: L.x * W, y: L.y * H, s: L.s || 1 };
@@ -3871,7 +3880,7 @@ function goFull() {
 }
 const vib = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* no haptics */ } };
 // --- stick + camera swipe
-let jid = null, jx = 0, jy = 0, lookId = null, lx = 0, ly = 0;
+let jid = null, jx = 0, jy = 0, lookId = null, lx = 0, ly = 0, lastSwipeT = 0;
 const joyEl = $('joy'), knob = $('knob');
 function joyStart(t) {
   jid = t.identifier;
@@ -3902,7 +3911,7 @@ addEventListener('touchmove', e => {
     if (t.identifier === jid) joyMove(t);
     else if (t.identifier === lookId) {
       const s = SET.touchSens || 1;
-      input.yaw -= (t.clientX - lx) * 0.0065 * s;
+      input.yaw -= (t.clientX - lx) * 0.0065 * s; lastSwipeT = performance.now();
       input.pitch = clamp(input.pitch + (t.clientY - ly) * 0.0045 * s * (SET.invertY ? -1 : 1), 0.05, 1.25);
       lx = t.clientX; ly = t.clientY;
     }
@@ -4009,9 +4018,19 @@ function updateCamera(dt) {
     if (!camTarget || camTarget.out) camTarget = alive().find(o => !o.isPlayer) || p;
     p = camTarget;
   } else if (S.phase === 'over' && S.winner) p = S.winner;
+  // phones: a closer "mobile game" camera that swings round behind your bean as you run (unless you're swiping to look)
+  const mob = isTouch && SET.touchCam !== 'far';
+  if (mob && p === S.player && !p.out && S.phase === 'race' && lookId === null && performance.now() - lastSwipeT > 700) {
+    const I = p.in, m = hyp(I.mx || 0, I.mz || 0), side = Math.abs(input.touch.x);
+    if (m > 0.25 && input.touch.z > -0.35 && side > 0.08) {
+      let dy = Math.atan2(I.mx, I.mz) - input.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      const step = Math.min(Math.abs(dy), dt * 0.65 * Math.min(1, side * 1.3)); // gentle swing toward where you steer; stick back = run at the camera, no spin
+      input.yaw += Math.sign(dy) * step;
+    }
+  }
   const f = { x: Math.sin(input.yaw), z: Math.cos(input.yaw) };
   const cp = Math.cos(input.pitch), sp = Math.sin(input.pitch);
-  const dist = 8.5;
+  const dist = mob ? 6.2 : 8.5;
   // follow the character down to lower floors (Hexa Drop), stop just above the kill depth
   const floor = MODE === 'arena' ? -3 : M.kind === 'survival' ? M.killY + 4 : -30;
   const want = Math.max(p.y, floor) + 1.2;
@@ -4028,13 +4047,13 @@ function updateCamera(dt) {
   }
   camD = camD === null ? d : d < camD ? d : camD + (d - camD) * Math.min(1, dt * 3); // snap in, ease back out
   camera.position.set(p.x - f.x * cp * camD, ty + sp * camD, p.z - f.z * cp * camD);
-  camera.lookAt(p.x + f.x * 1.5, ty, p.z + f.z * 1.5);
+  const ahead = mob ? 2.4 : 1.5; camera.lookAt(p.x + f.x * ahead, ty + (mob ? 0.25 : 0), p.z + f.z * ahead);
   if (camShake > 0.002 && SET.shake !== false) { camera.position.x += rand(-1, 1) * camShake * 0.35; camera.position.y += rand(-1, 1) * camShake * 0.35; camShake = Math.max(0, camShake - dt * 2.4); }
-  const fov = (SET.fov || 62) + fovKick; if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); } fovKick = Math.max(0, fovKick - dt * 14);
+  const fov = (SET.fov || 62) + (mob ? 6 : 0) + fovKick; if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); } fovKick = Math.max(0, fovKick - dt * 14);
 }
 let camShake = 0, fovKick = 0;
 function camKick(shake, fov) { camShake = Math.max(camShake, shake); fovKick = Math.max(fovKick, fov); }
-const camRay = new THREE.Raycaster(), camRayO = new THREE.Vector3(), camRayD = new THREE.Vector3();
+const hamV = new THREE.Vector3(), camRay = new THREE.Raycaster(), camRayO = new THREE.Vector3(), camRayD = new THREE.Vector3();
 let camD = null;
 function menuCamera(t) { const a = t * 0.08; camera.position.set(Math.sin(a) * 30, 17, Math.cos(a) * 30); camera.lookAt(0, -1, 0); }
 
@@ -4604,7 +4623,7 @@ function startMatch(o = {}) {
   playMusic(MAP_MUSIC[M.id] || 'race');
   buildBlobs();
   for (const [, m] of ballObjs) scene.remove(m); ballObjs.clear();
-  input.yaw = S.player.yaw; input.pitch = 0.42; camTarget = null; camY = null; lastCount = -1;
+  input.yaw = S.player.yaw; input.pitch = isTouch && SET.touchCam !== 'far' ? 0.3 : 0.42; camTarget = null; camY = null; lastCount = -1;
   $('feed').innerHTML = '';
   for (const id of ['menu', 'results', 'pause']) $(id).classList.remove('show');
   $('hud').style.display = 'block'; paused = false;
@@ -4720,14 +4739,28 @@ const gradePass = new ShaderPass({
     'float d = distance(vUv, vec2(0.5)); c.rgb *= 1.0 - vig * smoothstep(0.35, 0.85, d); gl_FragColor = c; }',
 });
 composer.addPass(gradePass);
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); bloom.resolution.set(innerWidth, innerHeight); });
+// keep the 3D view the size of the screen. Phones (iOS especially) report the new size a moment AFTER the rotate/resize event,
+// so besides the events we also compare the size every frame and refit whenever it changed.
+let viewW = 0, viewH = 0;
+function fitView(force) {
+  const w = Math.round(innerWidth), h = Math.round(innerHeight);
+  if (!force && w === viewW && h === viewH) return;
+  if (w < 50 || h < 50) return;
+  viewW = w; viewH = h;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); composer.setSize(w, h); bloom.resolution.set(w, h);
+  if (TOUCH_READY) layoutTouch();
+}
+addEventListener('resize', () => fitView());
+addEventListener('orientationchange', () => { fitView(); setTimeout(() => fitView(), 250); setTimeout(() => fitView(), 700); });
+if (window.visualViewport) visualViewport.addEventListener('resize', () => fitView());
 
 // ---------------------------------------------------------------- apply graphics / VFX settings
 const BASE_DPR = Math.min(window.devicePixelRatio || 1, 2);
 function applySettings() {
   const pr = BASE_DPR * SET.res;
   renderer.setPixelRatio(pr); composer.setPixelRatio(pr);
-  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+  fitView(true);
   const samples = SET.aa ? 4 : 0;
   for (const rt of [composer.renderTarget1, composer.renderTarget2]) if (rt && rt.samples !== samples) { rt.samples = samples; rt.dispose(); }
   const wantShadow = SET.shadows !== 'off', size = SET.shadows === 'high' ? 2048 : 1024;
@@ -4789,6 +4822,7 @@ const SET_UI = {
   touch: [
     ['touchMode', 'Touch controls', 'seg', [['auto', 'Auto'], ['on', 'On'], ['off', 'Off']]],
     ['joyMode', 'Move stick', 'seg', [['fixed', 'Fixed'], ['float', 'Floating']]],
+    ['touchCam', 'Camera', 'seg', [['close', 'Close + follows you'], ['far', 'Far']]],
     ['touchSize', 'Button size', 'range', [0.7, 1.4, 0.05, v => Math.round(v * 100) + '%']],
     ['touchOpacity', 'Button opacity', 'range', [0.3, 1, 0.05, v => Math.round(v * 100) + '%']],
     ['touchSens', 'Camera swipe speed', 'range', [0.4, 2.5, 0.05, v => v.toFixed(2) + '×']],
@@ -4868,7 +4902,7 @@ $('goSettings').addEventListener('click', () => openSettings('menu'));
 $('pauseSettings').addEventListener('click', e => { e.stopPropagation(); openSettings('pause'); });
 $('setDefaults').addEventListener('click', () => {
   const keep = { keys: SET.keys };
-  for (const k of ['touchMode', 'touchSize', 'touchOpacity', 'joyMode', 'touchSens', 'touchLayout']) keep[k] = SET[k];
+  for (const k of ['touchMode', 'touchSize', 'touchOpacity', 'joyMode', 'touchSens', 'touchCam', 'touchLayout']) keep[k] = SET[k];
   Object.assign(SET, DEFAULT_SET, keep); saveSettings(); applySettings(); renderSettings(); toast('Graphics & effects reset'); });
 applySettings();
 preloadMusic(); playMusic('menu');
@@ -4889,7 +4923,11 @@ function autoQuality(rawDt) {
   toast('⚙️ Graphics lowered to ' + next.toUpperCase() + ' for smoother play');
 }
 function frame() {
-  const rawDt = clock.getDelta(), dt = Math.min(rawDt, 0.05), t = clock.elapsedTime;
+  // video capture hook (used only to record trailers frame by frame): hold the loop and step it a fixed time per frame
+  if (window.__capHold && !(window.__capStep > 0)) { clock.getDelta(); requestAnimationFrame(frame); return; }
+  fitView();
+  const cap = window.__capHold ? 1 / 30 : 0; if (cap) { window.__capT = (window.__capT || 0) + cap; clock.getDelta(); }
+  const rawDt = cap || clock.getDelta(), dt = cap || Math.min(rawDt, 0.05), t = cap ? window.__capT : clock.elapsedTime;
   updateMusic();
   autoQuality(rawDt);
   if (SET.fps) { fpsAcc += rawDt; fpsN++; if (fpsAcc > 0.5) { $('fps').textContent = Math.round(fpsN / fpsAcc) + ' FPS'; fpsAcc = 0; fpsN = 0; } }
@@ -4945,6 +4983,7 @@ function frame() {
     for (const o of hidden) o.visible = false;
     $('loader').classList.remove('show'); cgLoaded();
   }
+  if (window.__capHold) window.__capStep--;
   requestAnimationFrame(frame);
 }
 // ---------------------------------------------------------------- online menus (Quick Match / Play with Friends)
@@ -5191,7 +5230,7 @@ setInterval(() => { if (S.phase === 'menu') renderMis(); }, 30000);
 renderMis();
 { // info / privacy / terms links: only on our own website (game portals have their own pages and don't allow outside links)
   const h = (window.location && location.hostname) || '';
-  if (h.endsWith('.railway.app') || h === 'localhost' || h === '127.0.0.1' || window.WOBBLE_LEGAL) $('legal').classList.add('on');
+  if (h.endsWith('.railway.app') || h === 'localhost' || h === '127.0.0.1' || window.WOBBLE_LEGAL) $('legal').classList.add('on'); // never on CrazyGames' own domains
 }
 
 window.__ca = { openTouchEditor, closeTouchEditor, layoutTouch, TED, setName, nameProblem, grantLevels, levelInfo, NET, netOnServer, netOnRelay, netBeginGame, netQuick, netAct, netBackToRoom, openStore, S, SET, setValue, openSettings, closeSettings, startMatch, startShow, playClicked, toMenu, showScreen, shopClick, update, tiles, CHARS, input, SHOW, profile, get M() { return M; }, setMap: m => { lastPlay = m; } };
