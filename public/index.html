@@ -100,7 +100,7 @@
   #rotateOv{display:none;position:fixed;inset:0;z-index:99;background:linear-gradient(160deg,#ff6fa8,#7a5cff);color:#fff;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:22px;padding:30px}
   #rotateOv i{font-style:normal;font-size:70px;animation:rot 1.6s ease-in-out infinite;margin-bottom:14px} @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
   @media (orientation:portrait){body.touch.mob #rotateOv{display:flex}}
-  @media (max-height:500px) and (min-width:640px){body.touch #menu{zoom:.6} body.touch .scr{width:min(1060px,94%)} body.touch .mw{width:min(1060px,96%)} body.touch #scrHome{width:min(1200px,96%)} body.touch .lobR{width:330px} body.touch .lobBL{width:300px} body.touch .lobStage{transform:translate(-50%,-50%) scale(.9)} body.touch .nameCard{display:flex} body.touch .shopBody{flex-direction:row;align-items:flex-start} body.touch #mapGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))} body.touch .modes{grid-template-columns:1fr 1fr} body.touch .ttl{font-size:56px} body.touch .hdr{flex-wrap:nowrap} body.touch #chars{grid-template-columns:repeat(8,1fr)} body.touch .homeGrid{grid-template-columns:290px 1fr 290px} body.touch .gridPad{display:block} body.touch .rulebook{order:0;max-width:none;margin:30px 0 0} body.touch .bigBtns{order:0} body.touch .homeProf{order:0;max-width:none;margin:52px 0 0} body.touch .logo{font-size:96px}}
+  @media (max-height:500px) and (min-width:640px){body.touch #menu{zoom:.6} body.touch .scr{width:min(1060px,94%)} body.touch .mw{width:min(1060px,96%)} body.touch .lobR{width:330px} body.touch .lobBL{width:300px} body.touch .lobStage{transform:translate(-50%,-50%) scale(.9)} body.touch .nameCard{display:flex} body.touch .shopBody{flex-direction:row;align-items:flex-start} body.touch #mapGrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))} body.touch .modes{grid-template-columns:1fr 1fr} body.touch .ttl{font-size:56px} body.touch .hdr{flex-wrap:nowrap} body.touch #chars{grid-template-columns:repeat(8,1fr)} body.touch .homeGrid{grid-template-columns:290px 1fr 290px} body.touch .gridPad{display:block} body.touch .rulebook{order:0;max-width:none;margin:30px 0 0} body.touch .bigBtns{order:0} body.touch .homeProf{order:0;max-width:none;margin:52px 0 0} body.touch .logo{font-size:96px}}
   @media (max-height:500px) and (max-width:760px){body.touch #menu{zoom:.56}}
   @media (max-height:500px){body.touch #tPause i{font-size:22px}}
   @media (max-height:500px){body.touch .ov{zoom:.72} body.touch #top{transform:translateX(-50%) scale(.8);transform-origin:top center} body.touch #feed{transform:scale(.8);transform-origin:top right} body.touch #kosBox{transform:scale(.8);transform-origin:top left}}
@@ -327,7 +327,16 @@
   .rbRules{margin:0;padding-left:18px;font-weight:800;font-size:13px;line-height:24px}
   .rbRules b{color:#3a86ff}
   .rbTip{margin-top:10px;background:#fff1a8;border-radius:10px;padding:8px 10px;font-weight:900;font-size:13px;line-height:1.35;transform:rotate(1deg);box-shadow:0 3px 0 rgba(0,0,0,.08)}
-  @media (max-width:980px){.homeGrid{grid-template-columns:1fr}.gridPad{display:none}.rulebook{order:2;max-width:360px;margin:20px auto 0}.bigBtns{order:1}.homeProf{order:3;max-width:320px;margin:30px auto 0}}
+  /* home is laid out at a fixed design size and scaled to fit the window (see fitHome in game.js) */
+  #scrHome{width:1060px;max-width:none;transform-origin:top center}
+  #scrHome .homeGrid{grid-template-columns:340px 1fr 270px;gap:16px;margin-top:0}
+  #scrHome{width:1090px}
+  .homeLeft{display:flex;flex-direction:column;gap:22px;padding-top:6px}
+  .homeLeft .misCard{width:100%;margin:0;box-sizing:border-box}
+  .homeLeft .rulebook{margin-top:0}
+  #scrHome .bigBtns{margin-top:30px}
+  #scrHome .homeProf{margin-top:44px}
+  body.hcmp .rbHow{display:none}
   /* ---------- PLAY lobby ---------- */
   #scrPlay.lobby{position:fixed;inset:0;width:auto;max-width:none;margin:0;padding:0;text-align:left;overflow:hidden}
   #menu.lobbyBg{background:radial-gradient(ellipse at 50% 38%,#7a4bff 0%,#4a26b8 38%,#22125e 75%,#140b3a 100%)}
@@ -443,7 +452,7 @@
   .drawerBox{width:min(1060px,94vw);padding:18px 22px;pointer-events:auto}
   .dHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
   .mcard.picked,.ultimate.picked{outline:4px solid #ffd23f;outline-offset:3px}
-  @media (max-width:1000px){.lobNav button{width:84px;height:66px}.lobNav button i{font-size:28px}.lobNav button span{font-size:12px}.lobStage{transform:translate(-50%,-50%) scale(.75)}.lobBL{width:230px}.lobR{width:250px}.bigPlay{font-size:38px}.nameCard{display:none}}
+  @media (max-width:1000px){body:not(.lfit) .lobNav button{width:84px;height:66px}body:not(.lfit) .lobNav button i{font-size:28px}body:not(.lfit) .lobNav button span{font-size:12px}body:not(.lfit) .lobStage{transform:translate(-50%,-50%) scale(.75)}body:not(.lfit) .lobBL{width:230px}body:not(.lfit) .lobR{width:250px}body:not(.lfit) .bigPlay{font-size:38px}body:not(.lfit) .nameCard{display:none}}
   @media (max-width:860px){#mapGrid{grid-template-columns:repeat(2,1fr)}.modes{grid-template-columns:1fr}.shopBody{flex-direction:column;align-items:center}.ttl{font-size:40px}.mbtn{font-size:38px}.hdr{flex-wrap:wrap}}
   @media (max-width:860px){#chars{grid-template-columns:repeat(4,1fr)}.logo{font-size:64px}#feed{width:220px}#ann{font-size:52px}}
   /* ---- phones: compact in-game UI so the game itself stays visible ---- */
@@ -514,19 +523,22 @@
   <!-- HOME -->
   <section id="scrHome" class="scr on">
     <div class="homeGrid">
+      <div class="homeLeft">
+        <div class="misCard panel" id="misCard"><div class="misHead"><b class="lil">📋 DAILY MISSIONS</b><span class="dealBadge misBadge" id="misBadge"></span><small id="misTime"></small></div><div id="misList"></div></div>
       <aside class="rulebook">
         <div class="rbTape"></div>
         <div class="rbTitle lil">📖 RULEBOOK</div>
         <div class="rbSec lil">🎮 Controls</div>
         <ul class="rbKeys" id="rbKeys"></ul>
-        <div class="rbSec lil">🏆 How to win</div>
+        <div class="rbHow"><div class="rbSec lil">🏆 How to win</div>
         <ol class="rbRules">
           <li><b>Race</b> — first 6 over the finish line go through.</li>
           <li><b>Mystery round</b> — survive, dodge or team up. About half go through.</li>
           <li><b>Final</b> — last bean standing is the champion! 👑</li>
         </ol>
-        <div class="rbTip">💡 Tip: missed a jump? Press jump again in the air, then <b>dive</b> to reach the ledge!</div>
+        <div class="rbTip">💡 Tip: missed a jump? Press jump again in the air, then <b>dive</b> to reach the ledge!</div></div>
       </aside>
+      </div>
       <div class="homeMid">
       <div class="logo lil ol"><span class="w1">WOBBLE</span><br><span class="w2">PARTY</span></div>
       <div class="tagline">Three rounds. Eight players. Only one champion.</div>
@@ -536,7 +548,6 @@
         <button class="mbtn mShop lil" id="goShop"><span class="ic">🛍️</span>SHOP<span class="dealBadge" id="dealBadge"></span></button>
         <div id="prof" class="stats"></div>
       </div>
-      <div class="misCard panel" id="misCard"><div class="misHead"><b class="lil">📋 DAILY MISSIONS</b><span class="dealBadge misBadge" id="misBadge"></span><small id="misTime"></small></div><div id="misList"></div></div>
       </div>
       <aside class="homeProf" id="homeProf">
         <div class="hpRibbon lil">🪪 MY PROFILE</div>
@@ -650,7 +661,7 @@
   <button class="link" id="setDefaults" style="display:inline-block">Reset graphics &amp; effects to default</button>
 </div></div>
 
-<div id="pause" class="ov"><div class="box panel"><div class="lil" style="font-size:44px">PAUSED</div><p style="font-weight:800"><span class="noTouch">Click</span><span class="onTouch">Tap</span> to resume</p><div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" id="pauseSettings">⚙️ Settings</button><button class="btn ghost" id="quitBtn">Quit to menu</button></div></div></div>
+<div id="pause" class="ov"><div class="box panel"><div class="lil" style="font-size:44px">PAUSED</div><p style="font-weight:800"><span class="noTouch">Click or press P</span><span class="onTouch">Tap</span> to resume</p><div class="row" style="justify-content:center;gap:10px"><button class="btn ghost" id="pauseSettings">⚙️ Settings</button><button class="btn ghost" id="quitBtn">Quit to menu</button></div></div></div>
 
 <div id="results" class="ov"><div class="box panel">
   <div id="resTitle" class="lil ol">VICTORY!</div>
@@ -743,8 +754,21 @@ const CG = { ok: false, sdk: null, playing: false, loaded: false };
     CG.sdk = sdk; CG.ok = true;
     if (typeof TOUCH_READY !== 'undefined' && TOUCH_READY) applyTouchMode();
     if (!CG.loaded) sdk.game.loadingStart(); // (if the game already finished loading, there is nothing to report)
+    // players logged in to CrazyGames play under their CrazyGames username, so friends recognise each other
+    try { cgUseName(await sdk.user.getUser()); } catch (e) { /* not available */ }
+    try { sdk.user.addAuthListener(u => cgUseName(u)); } catch (e) { /* not available */ }
   } catch (e) { /* blocked or unavailable: the game works the same without it */ }
 })();
+function cgUseName(u) {
+  try {
+    if (!u || !u.username || typeof profile === 'undefined') return;
+    const n = String(u.username).replace(/[^A-Za-z0-9_ .-]/g, '').slice(0, 16).trim();
+    if (n.length < 2 || profile.name === n) return;
+    profile.name = n; profile.named = true; profile.cg = true; saveProfile();
+    if (typeof renderProfile === 'function') renderProfile();
+    if (typeof netHello === 'function' && NET.ws) netHello('prof');
+  } catch (e) { /* ignore */ }
+}
 function cgCall(fn) { if (!CG.ok) return; try { fn(CG.sdk); } catch (e) { /* ignore */ } }
 function cgLoaded() { CG.loaded = true; cgCall(s => s.game.loadingStop()); }
 function cgGameplay(on) { if (CG.playing === on) return; CG.playing = on; cgCall(s => on ? s.game.gameplayStart() : s.game.gameplayStop()); }
@@ -3490,8 +3514,9 @@ function animateBlob(b, dt, t) {
     b.arms[0].rotation.x = -1.6 + flail; b.arms[1].rotation.x = -1.6 - flail;
     b.body.rotation.x = p.knockT > 0 ? -0.4 : 0;
   } else {
-    for (const l of b.legs) l.rotation.x *= 0.8;
-    b.arms[0].rotation.x *= 0.8; b.arms[1].rotation.x *= 0.8;
+    const settle = Math.pow(0.8, Math.min(dt, 0.05) * 60);   // same settle speed at any refresh rate
+    for (const l of b.legs) l.rotation.x *= settle;
+    b.arms[0].rotation.x *= settle; b.arms[1].rotation.x *= settle;
     b.body.position.y = Math.sin(t * 3 + b.phase) * 0.02; b.body.rotation.x = 0;
   }
   if (p.pushT > 0) { b.arms[0].rotation.x = -1.5; b.arms[1].rotation.x = -1.5; b.body.rotation.x = 0.35; }
@@ -3721,6 +3746,10 @@ function updateMusic() {
 }
 const unlockMusic = () => { if (MUSIC.pending) tryPlay(); };
 addEventListener('pointerdown', unlockMusic); addEventListener('keydown', unlockMusic);
+// iOS suspends the sound engine when the app goes to the background; it can only be resumed inside a tap/click/key
+const wakeAudio = () => { try { if (actx && actx.state !== 'running') actx.resume(); } catch (e) { /* ignore */ } if (MUSIC.el && MUSIC.el.paused && !MUSIC.pending && MUSIC.el.t0) tryPlay(); };
+for (const ev of ['touchend', 'click', 'keydown', 'pointerup']) addEventListener(ev, wakeAudio, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wakeAudio(); });
 function sfx(k) {
   switch (k) {
     case 'jump': tone(380, 0.18, 'sine', 0.07, 400); break;
@@ -3750,8 +3779,8 @@ function sfx(k) {
 }
 
 // ================================================================ settings (saved in this browser)
-const KEY_ACTIONS = [['forward', 'Move forward'], ['back', 'Move back'], ['left', 'Move left'], ['right', 'Move right'], ['jump', 'Jump (press again in the air to double jump)'], ['dash', 'Dash'], ['dive', 'Dive'], ['push', 'Push (mouse click also works)'], ['grab', 'Grab / throw'], ['emote', 'Emote wheel (hold, flick the mouse, let go)'], ['mute', 'Mute sound']];
-const DEFAULT_KEYS = { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', dive: 'KeyC', push: 'KeyJ', grab: 'KeyE', emote: 'KeyT', mute: 'KeyM' };
+const KEY_ACTIONS = [['forward', 'Move forward'], ['back', 'Move back'], ['left', 'Move left'], ['right', 'Move right'], ['jump', 'Jump (press again in the air to double jump)'], ['dash', 'Dash'], ['dive', 'Dive'], ['push', 'Push (mouse click also works)'], ['grab', 'Grab / throw'], ['emote', 'Emote wheel (hold, flick the mouse, let go)'], ['mute', 'Mute sound'], ['pause', 'Pause / resume']];
+const DEFAULT_KEYS = { forward: 'KeyW', back: 'KeyS', left: 'KeyA', right: 'KeyD', jump: 'Space', dash: 'ShiftLeft', dive: 'KeyC', push: 'KeyJ', grab: 'KeyE', emote: 'KeyT', mute: 'KeyM', pause: 'KeyP' };
 const PRESETS = {
   low: { res: 0.6, shadows: 'off', aa: false, bloom: false, grade: false, particles: 0.5, sparkles: false },
   medium: { res: 0.8, shadows: 'low', aa: false, bloom: true, grade: true, particles: 1, sparkles: true },
@@ -3792,6 +3821,11 @@ addEventListener('keydown', e => {
   input.keys[e.code] = true;
   if (e.code === SET.keys.mute) muted = !muted;
   if (e.code === 'Escape' && playing() && !input.locked) setPaused(true);
+  // P pauses and resumes (Esc also leaves browser fullscreen, so it's only the backup pause key)
+  if (e.code === SET.keys.pause && !e.repeat && !TED.on && !$('settings').classList.contains('show')) {
+    if (paused && $('pause').classList.contains('show')) { setPaused(false); requestLock(); }
+    else if (playing() && !paused) { setPaused(true); if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (er) { /* ignore */ } } }
+  }
 });
 addEventListener('keyup', e => { input.keys[e.code] = false; });
 addEventListener('blur', () => { for (const k in input.keys) input.keys[k] = false; input.rmb = false; });
@@ -3853,7 +3887,7 @@ function applyTouchMode() {
   b.classList.toggle('touch', isTouch);
   b.classList.toggle('float', SET.joyMode === 'float');
   let small = false; try { small = Math.min(screen.width, screen.height) < 600; } catch (e) { /* no screen info */ }
-  b.classList.toggle('mob', isTouch && (COARSE || cgDevice() === 'mobile') && small);
+  const dev = cgDevice(); b.classList.toggle('mob', isTouch && (dev ? dev === 'mobile' : COARSE) && small); // on CrazyGames their device info decides
   $('joy').classList.toggle('float', SET.joyMode === 'float');
   if (isTouch && document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) { /* ignore */ } }
   layoutTouch();
@@ -4415,11 +4449,47 @@ function makeShowcase(cv, size, isActive) {
 const SHOWCASE = makeShowcase($('lobHero'), 380, () => document.body.classList.contains('onLobby'));
 const HOMECASE = makeShowcase($('hpHero'), 220, () => $('scrHome').classList.contains('on') && $('menu').classList.contains('show'));
 // ---------------------------------------------------------------- menu screens
+// Home screen: laid out at one design size, then scaled so the whole thing (PLAY included) fits any window
+// with no scrolling: CrazyGames' small 907×510 frame, phones and big monitors alike.
+function fitHome() {
+  try {
+    const home = $('scrHome'), menu = $('menu');
+    if (!home || !home.classList.contains('on') || !menu.classList.contains('show')) return;
+    const mz = parseFloat(getComputedStyle(menu).zoom) || 1;
+    const aw = innerWidth / mz - 16, ah = innerHeight / mz;
+    const need = full => { document.body.classList.toggle('hcmp', !full); home.style.zoom = 1; const g = home.querySelector('.homeGrid'); return { w: 1090, h: g.offsetTop + g.offsetHeight + 14 }; };
+    let n = need(true), z = Math.min(1.3, aw / n.w, ah / n.h);   // grows up to 130% on big monitors
+    if (z < 0.97) { const c = need(false), zc = Math.min(1.3, aw / c.w, ah / c.h); if (zc > z + 0.02) { n = c; z = zc; } else need(true); }
+    home.style.zoom = z.toFixed(3);
+  } catch (e) { /* layout not ready */ }
+}
+// Play lobby: designed for 1280×720, scaled down as a whole on smaller windows so cards never overlap
+function fitLobby() {
+  try {
+    const el = $('scrPlay'), menu = $('menu');
+    if (!el.classList.contains('on') || !menu.classList.contains('show')) return;
+    document.body.classList.add('lfit');
+    const mz = parseFloat(getComputedStyle(menu).zoom) || 1;
+    el.style.zoom = Math.min(1, innerWidth / mz / 1280, innerHeight / mz / 720).toFixed(3);
+  } catch (e) { /* ignore */ }
+}
+// results / pause pop-ups: shrink to fit when the window is short (CrazyGames' small frame, phones)
+function fitOv(id) {
+  try {
+    const el = $(id); if (!el.classList.contains('show')) return;
+    const box = el.querySelector('.box'); if (!box) return;
+    el.style.zoom = 1;
+    const z = Math.min(1, (innerHeight - 12) / (box.offsetHeight + 8), (innerWidth - 12) / (box.offsetWidth + 8));
+    el.style.zoom = Math.max(0.4, z).toFixed(3);
+  } catch (e) { /* ignore */ }
+}
+const fitAll = () => { fitHome(); fitLobby(); fitOv('results'); fitOv('pause'); };
+addEventListener('resize', fitAll); setInterval(fitAll, 400);
 function showScreen(id) {
   for (const el of document.querySelectorAll('.scr')) el.classList.toggle('on', el.id === id);
   $('menu').classList.toggle('lobbyBg', id === 'scrPlay'); document.body.classList.toggle('onLobby', id === 'scrPlay');
-  if (id === 'scrPlay') { lobView = charIdx; renderLobby(); }
-  if (id === 'scrHome') refreshHero();
+  if (id === 'scrPlay') { lobView = charIdx; renderLobby(); requestAnimationFrame(fitLobby); }
+  if (id === 'scrHome') { refreshHero(); requestAnimationFrame(fitHome); }
   if (id === 'scrShop') { storeMode = 'shop'; syncShopTabs(); renderShop(); }
   if (id === 'scrInv') { storeMode = 'inv'; syncShopTabs(); renderShop(); }
   sfx('beep');
@@ -4625,7 +4695,7 @@ function refreshDealBadge() { const d = dailyDeal(), el = $('dealBadge'); if (el
 renderProfile(); refreshDealBadge();
 // ---------------------------------------------------------------- matches
 const playing = () => S.phase !== 'menu' && S.phase !== 'over' && !paused;
-function setPaused(on) { paused = on; $('pause').classList.toggle('show', on); }
+function setPaused(on) { paused = on; $('pause').classList.toggle('show', on); if (on) fitOv('pause'); }
 function playClicked(map) {
   lastPlay = map || lastPlay;
   if (lastPlay === 'show') startShow(); else { SHOW.on = false; startMatch({ map: lastPlay }); }
@@ -4714,7 +4784,7 @@ function showResults() {
   sfx(champion || qualified ? 'win' : 'lose');
   if (S.winner) confetti(S.winner.x, S.winner.y + 2, S.winner.z);
   clearAdvance();
-  advTimers.push(setTimeout(() => { $('results').classList.add('show'); if (next) autoAdvance(); }, 1600));
+  advTimers.push(setTimeout(() => { $('results').classList.add('show'); fitOv('results'); if (next) autoAdvance(); }, 1600));
   netAfterResults(); // online host: start the next round for everyone who qualified
 }
 function toMenu() {
@@ -4800,7 +4870,7 @@ function refreshKeyLabels() {
   ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
   else if (rb) rb.innerHTML = [
     ['🏃 Move', [K.forward, K.left, K.back, K.right].map(keyLabel).join(' ')], ['🖱️ Look around', 'MOUSE'], ['🦘 Jump · double jump', keyLabel(K.jump) + ' ×2'], ['🐬 Dive', keyLabel(K.dive)],
-    ['💨 Dash', keyLabel(K.dash)], ['👊 Push', 'CLICK'], ['🤲 Grab & throw', keyLabel(K.grab)], ['😀 Emotes', keyLabel(K.emote) + ' / 1-8'], ['🔇 Sound on/off', keyLabel(K.mute)], ['⏸️ Pause', 'ESC'],
+    ['💨 Dash', keyLabel(K.dash)], ['👊 Push', 'CLICK'], ['🤲 Grab & throw', keyLabel(K.grab)], ['😀 Emotes', keyLabel(K.emote) + ' / 1-8'], ['🔇 Sound on/off', keyLabel(K.mute)], ['⏸️ Pause', keyLabel(K.pause) + ' / ESC'],
   ].map(([a, k]) => '<li><span>' + a + '</span><kbd>' + k + '</kbd></li>').join('');
 }
 // ---------------------------------------------------------------- settings screen
@@ -4936,6 +5006,8 @@ function autoQuality(rawDt) {
   Object.assign(SET, PRESETS[next]); SET.quality = next; saveSettings(); applySettings();
   toast('⚙️ Graphics lowered to ' + next.toUpperCase() + ' for smoother play');
 }
+// physics runs in equal sub-steps of at most 1/120 s, so jumps, pushes and slides feel the same on 60, 144 and 165 Hz screens
+function simStep(dt) { const n = Math.max(1, Math.ceil(dt * 120 - 0.05)), h = dt / n; for (let i = 0; i < n; i++) update(h); }
 function frame() {
   // video capture hook (used only to record trailers frame by frame): hold the loop and step it a fixed time per frame
   if (window.__capHold && !(window.__capStep > 0)) { clock.getDelta(); requestAnimationFrame(frame); return; }
@@ -4948,9 +5020,9 @@ function frame() {
   cgGameplay((S.phase === 'countdown' || S.phase === 'race') && !paused && !$('menu').classList.contains('show'));
   if (NET.inMatch && S.phase !== 'menu') { // online: the round keeps running even when you pause
     if (!paused && S.phase !== 'over') applyPlayerInput(); else { const I = S.player.in; I.mx = I.mz = 0; }
-    if (NET.client) netClientStep(dt); else { netHostPre(); update(dt); netHostPost(); }
-  } else if (playing()) { applyPlayerInput(); update(dt); }
-  else if (S.phase === 'over') update(dt * 0.5);
+    if (NET.client) netClientStep(dt); else { netHostPre(); simStep(dt); netHostPost(); }
+  } else if (playing()) { applyPlayerInput(); simStep(dt); }
+  else if (S.phase === 'over') simStep(dt * 0.5);
   // world
   for (const o of tileObjs) {
     const tt = o.t;
